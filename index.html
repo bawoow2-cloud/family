@@ -146,7 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ── 탭 ───────────────────────────────── */
 .tabs{
-  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
   padding:9px 16px 7px;margin-top:9px;
   background:linear-gradient(var(--bg) 62%, rgba(0,0,0,0));
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)
@@ -302,6 +302,71 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lrow .dl.plus{color:var(--earn)}
 .lrow .dl.minus{color:var(--spend)}
 
+/* ── 포인트 비교(첫째·둘째) ───────────── */
+.cmp-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-bottom:9px}
+.cmp-sel{
+  display:flex;align-items:center;gap:5px;min-width:0;padding:8px 9px;border-radius:13px;
+  background:var(--t);border:1.6px solid var(--c);text-align:left
+}
+.cmp-sel .e{flex:0 0 auto;font-size:15px;line-height:1}
+.cmp-sel .n{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-sel .cv{flex:0 0 auto;font-size:9px;font-weight:800;color:var(--ink3)}
+.cmp-vs{
+  flex:0 0 auto;padding:5px 7px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:800;color:var(--ink3)
+}
+.cmp-hero{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin-bottom:10px}
+.cmp-side{position:relative;min-width:0;padding:10px 9px 9px;border-radius:15px;background:var(--t);border:1.6px solid transparent}
+.cmp-side.lead{border-color:var(--c)}
+.cmp-side .hd{display:flex;align-items:center;gap:4px;min-width:0}
+.cmp-side .hd .e{flex:0 0 auto;font-size:14px;line-height:1}
+.cmp-side .hd .n{min-width:0;font-size:11px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-side .big{display:flex;align-items:baseline;gap:1px;margin-top:3px}
+.cmp-side .big b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:21px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.cmp-side .big i{font-style:normal;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;color:var(--ink2)}
+.cmp-side .bar{height:6px;border-radius:999px;background:rgba(120,96,50,.15);margin-top:7px;overflow:hidden}
+@media (prefers-color-scheme: dark){ .cmp-side .bar{background:rgba(255,255,255,.12)} }
+.cmp-side .bar i{display:block;height:100%;border-radius:999px;background:var(--c)}
+.cmp-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px}
+.cmp-mid .crown{font-size:14px;line-height:1}
+.cmp-mid .gv{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;color:var(--ink);line-height:1.15;white-space:nowrap}
+.cmp-mid .gk{font-size:8.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+.cmp-tbl{background:var(--panel);border:1.6px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cmp-tr{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);
+  align-items:center;column-gap:4px;padding:8px 11px;border-bottom:1px solid var(--line2)
+}
+.cmp-tr:last-child{border-bottom:0}
+.cmp-tr.hd{background:var(--panel2);padding:6px 11px}
+.cmp-tr.hd .k{font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+.cmp-tr.hd .c{font-size:10px;font-weight:800;text-align:right;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-k{font-size:11px;font-weight:800;color:var(--ink2);line-height:1.2}
+.cmp-k small{display:block;font-size:8.5px;font-weight:700;color:var(--ink3);margin-top:1px}
+.cmp-c{text-align:right;font-family:"JetBrains Mono",ui-monospace,monospace;min-width:0}
+.cmp-c b{display:block;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.cmp-c b.win{color:var(--c)}
+.cmp-c small{display:block;font-size:8.5px;font-weight:700;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-dbar{grid-column:1/-1;display:flex;height:4px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:6px}
+.cmp-dbar i{display:block;height:100%}
+.cmp-dbar i.a{background:var(--c)}
+.cmp-dbar i.b{background:var(--c);opacity:.55}
+.cmp-gap{
+  display:flex;align-items:center;gap:6px;margin-top:9px;padding:9px 11px;border-radius:14px;
+  background:var(--goldSoft);border:1.5px solid var(--gold);color:var(--goldInk);
+  font-size:12px;font-weight:800;line-height:1.35
+}
+.cmp-recent{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cmp-col{min-width:0;padding:8px 9px;border-radius:14px;background:var(--panel);border:1.4px solid var(--line2)}
+.cmp-col .hd{display:flex;align-items:center;gap:4px;min-width:0;margin-bottom:4px}
+.cmp-col .hd .e{flex:0 0 auto;font-size:12px}
+.cmp-col .hd .n{min-width:0;font-size:10px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-col .mi{display:flex;align-items:baseline;gap:4px;min-width:0;font-size:10px;line-height:1.55}
+.cmp-col .mi .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.cmp-col .mi .p{flex:0 0 auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;color:var(--earn)}
+.cmp-col .mi .w{flex:0 0 auto;font-size:8.5px;font-weight:700;color:var(--ink3)}
+.cmp-col .non{font-size:10px;color:var(--ink3)}
+.cmp-note{margin:9px 2px 0;font-size:10px;color:var(--ink3);line-height:1.5}
+
 /* ── 시트(모달) ───────────────────────── */
 .backdrop{position:fixed;inset:0;z-index:60;background:rgba(35,26,12,.44);animation:fade .18s ease-out}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -406,7 +471,7 @@ var POINT_CHOICES = [10,20,30,50,100];
 var COST_CHOICES = [50,100,150,300,500];
 
 var S = { members:[], tasks:[], rewards:[], events:[], logs:[] };
-var ui = { tab:'mission', filter:null, cal:{ y:0, m:0 }, sel:'', sheet:null };
+var ui = { tab:'mission', filter:null, cal:{ y:0, m:0 }, sel:'', sheet:null, cmp:{ a:'m3', b:'m4' } };
 var el = {};
 var lastSig = '';
 var toastTimer = null;
@@ -950,6 +1015,7 @@ function renderBoard(){
 function renderTabs(){
   var tabs = [
     { id:'mission', em:'🧽', label:'미션' },
+    { id:'cmp', em:'📊', label:'비교' },
     { id:'shop', em:'🎁', label:'보상' },
     { id:'cal', em:'📅', label:'달력' },
     { id:'log', em:'📋', label:'기록' }
@@ -979,6 +1045,7 @@ function renderTabs(){
 
 function renderPanel(){
   el.panel.replaceChildren();
+  if (ui.tab === 'cmp') el.panel.appendChild(buildCompare());
   if (ui.tab === 'shop') el.panel.appendChild(buildShop());
   else if (ui.tab === 'cal') el.panel.appendChild(buildCalendar());
   else if (ui.tab === 'log') el.panel.appendChild(buildLog());
@@ -1367,6 +1434,253 @@ function logRow(l){
   var dl = h('div', { cls:'dl ' + (l.kind === 'earn' ? 'plus' : 'minus'), text:(l.kind === 'earn' ? '+' : '-') + fmtNum(l.amount) + 'P' });
   row.appendChild(dl);
   return row;
+}
+
+/* ═════════════════════════════════════════════════
+   7-1. 포인트 비교 (첫째·둘째)
+   · 기록(fp_log_)만 보고 계산 · 오늘 / 이번 주 / 누적 / 사용
+   ═════════════════════════════════════════════════ */
+function weekStartYMD(){
+  var d = new Date();
+  var back = (d.getDay() + 6) % 7;   /* 월요일 = 0 */
+  return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate() - back));
+}
+function cmpStats(mid){
+  var st = { p:pointsOf(mid), earn:0, earnN:0, spend:0, spendN:0, todayP:0, todayN:0, weekP:0, weekN:0, recent:[] };
+  var today = isoToday(), wk = weekStartYMD();
+  for (var i = 0; i < S.logs.length; i++) {
+    var l = S.logs[i];
+    if (l.member !== mid) continue;
+    if (l.kind === 'spend') { st.spend += l.amount; st.spendN++; continue; }
+    st.earn += l.amount; st.earnN++;
+    var day = logDay(l.at);
+    if (day === today) { st.todayP += l.amount; st.todayN++; }
+    if (day && day >= wk) { st.weekP += l.amount; st.weekN++; }
+    st.recent.push(l);
+  }
+  st.recent.sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); });
+  st.recent = st.recent.slice(0, 3);
+  return st;
+}
+function cmpWhen(iso){
+  var d = logDay(iso);
+  if (!d) return '';
+  if (d === isoToday()) return '오늘';
+  var y = new Date();
+  y.setDate(y.getDate() - 1);
+  if (d === ymd(y)) return '어제';
+  return shortDate(d);
+}
+function cmpSel(side, m){
+  var b = h('button', {
+    cls: 'cmp-sel c' + (m.idx + 1),
+    attr: { type:'button', 'data-role':'cmp-pick-' + side, 'data-member':m.id, 'aria-label':(side === 'a' ? '왼쪽' : '오른쪽') + ' 사람 고르기' }
+  });
+  b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
+  b.appendChild(h('span', { cls:'n', text:m.name }));
+  b.appendChild(h('span', { cls:'cv', text:'▾' }));
+  b.addEventListener('click', function(){ cmpPickSheet(side); });
+  return b;
+}
+function cmpSide(m, st, isLead, pct){
+  var box = h('div', { cls:'cmp-side c' + (m.idx + 1) + (isLead ? ' lead' : '') });
+  var hd = h('div', { cls:'hd' });
+  hd.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
+  hd.appendChild(h('span', { cls:'n', text:m.name }));
+  box.appendChild(hd);
+  var big = h('div', { cls:'big' });
+  big.appendChild(h('b', { text:fmtNum(st.p) }));
+  big.appendChild(h('i', { text:'P' }));
+  box.appendChild(big);
+  var bar = h('div', { cls:'bar', attr:{ 'aria-hidden':'true' } });
+  bar.appendChild(h('i', { attr:{ style:'width:' + pct + '%' } }));
+  box.appendChild(bar);
+  return box;
+}
+function cmpCell(m, main, sub, win){
+  var cell = h('div', { cls:'cmp-c c' + (m ? (m.idx + 1) : 0) });
+  cell.appendChild(h('b', { cls: win ? 'win' : '', text:main }));
+  if (sub) cell.appendChild(h('small', { text:sub }));
+  return cell;
+}
+function cmpRow(o){
+  var row = h('div', { cls:'cmp-tr' });
+  var k = h('div', { cls:'cmp-k', text:o.label });
+  if (o.sub) k.appendChild(h('small', { text:o.sub }));
+  row.appendChild(k);
+  var win = (o.a > o.b) ? 'a' : (o.b > o.a ? 'b' : '');
+  row.appendChild(cmpCell(o.A, o.va, o.sa, win === 'a'));
+  row.appendChild(cmpCell(o.B, o.vb, o.sb, win === 'b'));
+  if (o.bar) {
+    var bar = h('div', { cls:'cmp-dbar', attr:{ 'aria-hidden':'true' } });
+    var a = Math.max(0, o.a), b = Math.max(0, o.b), total = a + b;
+    if (total > 0) {
+      var pa = Math.round(a / total * 100);
+      bar.appendChild(h('i', { cls:'a c' + (o.A.idx + 1), attr:{ style:'width:' + pa + '%' } }));
+      bar.appendChild(h('i', { cls:'b c' + (o.B.idx + 1), attr:{ style:'width:' + (100 - pa) + '%' } }));
+    }
+    row.appendChild(bar);
+  }
+  return row;
+}
+function cmpRecentCol(m, st){
+  var col = h('div', { cls:'cmp-col c' + (m.idx + 1) });
+  var hd = h('div', { cls:'hd' });
+  hd.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
+  hd.appendChild(h('span', { cls:'n', text:m.name }));
+  col.appendChild(hd);
+  if (!st.recent.length) {
+    col.appendChild(h('div', { cls:'non', text:'아직 없어요' }));
+    return col;
+  }
+  st.recent.forEach(function(l){
+    var row = h('div', { cls:'mi' });
+    row.appendChild(h('span', { cls:'t', text:l.label || '미션' }));
+    row.appendChild(h('span', { cls:'p', text:'+' + fmtNum(l.amount) }));
+    row.appendChild(h('span', { cls:'w', text:cmpWhen(l.at) }));
+    col.appendChild(row);
+  });
+  return col;
+}
+function buildCompare(){
+  var wrap = h('div');
+  var A = byId(ui.cmp.a) || S.members[2] || S.members[0] || null;
+  var B = byId(ui.cmp.b) || S.members[3] || S.members[1] || null;
+  if (!A || !B) {
+    var non = h('div', { cls:'empty' });
+    non.appendChild(h('span', { cls:'big', text:'📊' }));
+    non.appendChild(txt('가족을 먼저 정해 주세요 · 오른쪽 위 멤버 설정'));
+    wrap.appendChild(non);
+    return wrap;
+  }
+  if (A.id === B.id) {
+    for (var i = 0; i < S.members.length; i++) {
+      if (S.members[i].id !== A.id) { B = S.members[i]; break; }
+    }
+  }
+  ui.cmp.a = A.id;
+  ui.cmp.b = B.id;
+  var sa = cmpStats(A.id), sb = cmpStats(B.id);
+
+  var head = h('div', { cls:'sh' });
+  head.appendChild(h('h2', { text:'포인트 비교' }));
+  head.appendChild(h('span', { cls:'cnt', text:'기록 기준' }));
+  wrap.appendChild(head);
+
+  var pick = h('div', { cls:'cmp-pick' });
+  pick.appendChild(cmpSel('a', A));
+  var vs = h('button', { cls:'cmp-vs', attr:{ type:'button', 'data-role':'cmp-swap', 'aria-label':'두 사람 자리 바꾸기' }, text:'VS' });
+  vs.addEventListener('click', function(){
+    var t = ui.cmp.a;
+    ui.cmp.a = ui.cmp.b;
+    ui.cmp.b = t;
+    render();
+  });
+  pick.appendChild(vs);
+  pick.appendChild(cmpSel('b', B));
+  wrap.appendChild(pick);
+
+  var lead = (sa.p > sb.p) ? 'a' : (sb.p > sa.p ? 'b' : '');
+  var mx = Math.max(0, sa.p, sb.p);
+  var hero = h('div', { cls:'cmp-hero' });
+  hero.appendChild(cmpSide(A, sa, lead === 'a', mx > 0 ? Math.max(0, sa.p) / mx * 100 : 0));
+  var mid = h('div', { cls:'cmp-mid' });
+  mid.appendChild(h('span', { cls:'crown', text: lead ? '👑' : '🤝', attr:{ 'aria-hidden':'true' } }));
+  if (lead) {
+    mid.appendChild(h('span', { cls:'gv', text:fmtNum(Math.abs(sa.p - sb.p)) + 'P' }));
+    mid.appendChild(h('span', { cls:'gk', text:'차이' }));
+  } else {
+    mid.appendChild(h('span', { cls:'gv', text:'동점' }));
+    mid.appendChild(h('span', { cls:'gk', text:sa.p === 0 ? '0P' : fmtNum(sa.p) + 'P' }));
+  }
+  hero.appendChild(mid);
+  hero.appendChild(cmpSide(B, sb, lead === 'b', mx > 0 ? Math.max(0, sb.p) / mx * 100 : 0));
+  wrap.appendChild(hero);
+
+  var tbl = h('div', { cls:'cmp-tbl' });
+  var th = h('div', { cls:'cmp-tr hd' });
+  th.appendChild(h('div', { cls:'k', text:'항목' }));
+  th.appendChild(h('div', { cls:'c c' + (A.idx + 1), text:A.name }));
+  th.appendChild(h('div', { cls:'c c' + (B.idx + 1), text:B.name }));
+  tbl.appendChild(th);
+
+  tbl.appendChild(cmpRow({
+    label:'현재 보유', A:A, B:B, a:sa.p, b:sb.p,
+    va:fmtNum(sa.p) + 'P', vb:fmtNum(sb.p) + 'P', bar:true
+  }));
+  tbl.appendChild(cmpRow({
+    label:'오늘 획득', A:A, B:B, a:sa.todayP, b:sb.todayP,
+    va:'+' + fmtNum(sa.todayP) + 'P', vb:'+' + fmtNum(sb.todayP) + 'P',
+    sa:sa.todayN + '건 완료', sb:sb.todayN + '건 완료', bar:true
+  }));
+  tbl.appendChild(cmpRow({
+    label:'이번 주 획득', sub:'월요일부터', A:A, B:B, a:sa.weekP, b:sb.weekP,
+    va:'+' + fmtNum(sa.weekP) + 'P', vb:'+' + fmtNum(sb.weekP) + 'P',
+    sa:sa.weekN + '건 완료', sb:sb.weekN + '건 완료', bar:true
+  }));
+  tbl.appendChild(cmpRow({
+    label:'누적 획득', A:A, B:B, a:sa.earn, b:sb.earn,
+    va:'+' + fmtNum(sa.earn) + 'P', vb:'+' + fmtNum(sb.earn) + 'P',
+    sa:sa.earnN + '건', sb:sb.earnN + '건', bar:true
+  }));
+  tbl.appendChild(cmpRow({
+    label:'보상 사용', A:A, B:B, a:sa.spend, b:sb.spend,
+    va:'-' + fmtNum(sa.spend) + 'P', vb:'-' + fmtNum(sb.spend) + 'P',
+    sa:sa.spendN + '건', sb:sb.spendN + '건', bar:true
+  }));
+  wrap.appendChild(tbl);
+
+  var gap = h('div', { cls:'cmp-gap' });
+  if (!lead) {
+    gap.appendChild(h('span', {
+      text: sa.p === 0 ? '둘 다 아직 0P · 나란히 출발이에요' : '지금은 ' + fmtNum(sa.p) + 'P 동점이에요'
+    }));
+  } else {
+    var win = (lead === 'a') ? A : B;
+    gap.appendChild(h('span', {
+      text: win.emoji + ' ' + win.name + '가 ' + fmtNum(Math.abs(sa.p - sb.p)) + 'P 앞서고 있어요'
+    }));
+  }
+  wrap.appendChild(gap);
+
+  var sh2 = h('div', { cls:'sh' });
+  sh2.appendChild(h('h2', { text:'최근 완료 미션' }));
+  sh2.appendChild(h('span', { cls:'cnt', text:'각 최근 3건' }));
+  wrap.appendChild(sh2);
+
+  var recent = h('div', { cls:'cmp-recent' });
+  recent.appendChild(cmpRecentCol(A, sa));
+  recent.appendChild(cmpRecentCol(B, sb));
+  wrap.appendChild(recent);
+
+  wrap.appendChild(h('div', { cls:'cmp-note', text:'포인트 기록으로 계산해요 · 이번 주는 월요일부터 오늘까지 · 현재 보유 = 모은 포인트 − 보상 사용' }));
+  return wrap;
+}
+function cmpPickSheet(side){
+  var cur = (side === 'a') ? ui.cmp.a : ui.cmp.b;
+  var other = (side === 'a') ? ui.cmp.b : ui.cmp.a;
+  openSheet(function(box){
+    box.appendChild(h('h3', { text: side === 'a' ? '왼쪽에 누구?' : '오른쪽에 누구?' }));
+    box.appendChild(h('p', { cls:'sub', text:'두 사람을 골라 포인트를 나란히 볼 수 있어요' }));
+    S.members.forEach(function(m){
+      var picked = (m.id === cur);
+      var b = h('button', {
+        cls: 'pickrow c' + (m.idx + 1),
+        attr: { type:'button', 'data-role':'cmp-pick', 'data-member':m.id, 'aria-pressed': String(picked) }
+      });
+      if (m.id === other) b.setAttribute('disabled', 'disabled');
+      b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
+      b.appendChild(h('span', { cls:'nm', text:m.name }));
+      b.appendChild(h('span', { cls:'v', text:fmtNum(pointsOf(m.id)) + 'P' }));
+      b.addEventListener('click', function(){
+        if (m.id === other) return;
+        if (side === 'a') ui.cmp.a = m.id; else ui.cmp.b = m.id;
+        closeSheet();
+        render();
+      });
+      box.appendChild(b);
+    });
+  });
 }
 
 /* ═════════════════════════════════════════════════
