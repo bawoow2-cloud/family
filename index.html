@@ -1493,17 +1493,6 @@ function cmpWhen(iso){
   if (d === ymd(y)) return '어제';
   return shortDate(d);
 }
-function cmpSel(side, m){
-  var b = h('button', {
-    cls: 'cmp-sel c' + (m.idx + 1),
-    attr: { type:'button', 'data-role':'cmp-pick-' + side, 'data-member':m.id, 'aria-label':(side === 'a' ? '왼쪽' : '오른쪽') + ' 사람 고르기' }
-  });
-  b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
-  b.appendChild(h('span', { cls:'n', text:m.name }));
-  b.appendChild(h('span', { cls:'cv', text:'▾' }));
-  b.addEventListener('click', function(){ cmpPickSheet(side); });
-  return b;
-}
 function cmpSide(m, st, isLead, pct){
   var box = h('div', { cls:'cmp-side c' + (m.idx + 1) + (isLead ? ' lead' : '') });
   var hd = h('div', { cls:'hd' });
