@@ -1046,7 +1046,7 @@ function renderTabs(){
 function renderPanel(){
   el.panel.replaceChildren();
   if (ui.tab === 'cmp') el.panel.appendChild(buildCompare());
-  if (ui.tab === 'shop') el.panel.appendChild(buildShop());
+  else if (ui.tab === 'shop') el.panel.appendChild(buildShop());
   else if (ui.tab === 'cal') el.panel.appendChild(buildCalendar());
   else if (ui.tab === 'log') el.panel.appendChild(buildLog());
   else el.panel.appendChild(buildMission());
@@ -1625,7 +1625,7 @@ function buildCompare(){
   }));
   tbl.appendChild(cmpRow({
     label:'보상 사용', A:A, B:B, a:sa.spend, b:sb.spend,
-    va:'-' + fmtNum(sa.spend) + 'P', vb:'-' + fmtNum(sb.spend) + 'P',
+    va:(sa.spend ? '-' : '') + fmtNum(sa.spend) + 'P', vb:(sb.spend ? '-' : '') + fmtNum(sb.spend) + 'P',
     sa:sa.spendN + '건', sb:sb.spendN + '건', bar:true
   }));
   wrap.appendChild(tbl);
