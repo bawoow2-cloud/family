@@ -420,7 +420,7 @@ var toastTimer = null;
 var DB_ROOT = 'https://family-mission-board-50652-default-rtdb.asia-southeast1.firebasedatabase.app/family';
 var STORE = {};      /* key → JSON 문자열 */
 var pending = {};    /* key → 값 또는 null(삭제) : 아직 서버에 못 쓴 것 */
-var syncOff = false, pollBusy = false, appStarted = false;
+var syncOff = false, pollBusy = false, appStarted = false, lastRev = null;
 
 function hasOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function toStr(v){ return (typeof v === 'string') ? v : JSON.stringify(v); }
@@ -438,17 +438,24 @@ function setSync(ok){
   var b = document.getElementById('syncbadge');
   if (b) b.setAttribute('data-on', ok ? '0' : '1');
 }
+function revStamp(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+/* 한 항목 쓰기 = 그 키 + _rev 를 한 번의 PATCH(멀티패스)로 → 원자적, 다른 키는 안 건드림 */
 function sendKey(key){
   var val = hasOwn(STORE, key) ? STORE[key] : null;
+  var rev = revStamp();
   pending[key] = val;
-  fetch(dbUrl(key), {
-    method: val === null ? 'DELETE' : 'PUT',
-    headers: val === null ? {} : { 'Content-Type': 'application/json' },
-    body: val === null ? undefined : JSON.stringify(val),
+  var body = {};
+  body[key] = (val === null ? null : val);
+  body._rev = rev;
+  fetch(DB_ROOT + '.json', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
     cache: 'no-store'
   }).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     if (hasOwn(pending, key) && pending[key] === val) delete pending[key];
+    lastRev = rev;
     setSync(true);
   }).catch(function(){
     setSync(false);
@@ -457,6 +464,7 @@ function sendKey(key){
 }
 function mergeServer(data){
   var next = {}, k, v;
+  if (data && typeof data === 'object' && typeof data._rev === 'string') lastRev = data._rev;
   if (data && typeof data === 'object') {
     for (k in data) {
       if (!hasOwn(data, k) || k.indexOf('fp_') !== 0) continue;
@@ -478,13 +486,27 @@ function fetchStore(){
     return r.json();
   });
 }
+function fetchRev(){
+  return fetch(DB_ROOT + '/_rev.json', { cache: 'no-store' }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+/* 3초마다 작은 _rev 만 확인 → 바뀐 게 있을 때만 전체를 받아옴 (무료 사용량 절약) */
+var pollTick = 0;
 function poll(){
   if (pollBusy || ui.sheet) return;
   pollBusy = true;
-  fetchStore().then(function(data){
-    mergeServer(data);
+  pollTick++;
+  var fullEvery = 40;   /* 3초×40 ≈ 2분마다 한 번은 무조건 전체 확인 (혹시 놓친 변경 대비) */
+  var needFull = (pollTick % fullEvery === 0);
+  fetchRev().then(function(rev){
     setSync(true);
-    if (!ui.sheet && sig() !== lastSig) render();
+    if (rev === lastRev && !needFull) return null;
+    return fetchStore().then(function(data){
+      mergeServer(data);
+      if (!ui.sheet && sig() !== lastSig) render();
+    });
   }).catch(function(){ setSync(false); }).then(function(){ pollBusy = false; });
 }
 function readObj(name){
