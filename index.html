@@ -116,10 +116,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .upnext .d{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;flex:0 0 auto}
 
 /* ── 점수판 ───────────────────────────── */
-.board{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 16px 0}
-@media (min-width:560px){ .board{grid-template-columns:repeat(4,1fr)} }
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.board[data-count="1"]{grid-template-columns:1fr}
 .mcard{
-  position:relative;min-width:0;text-align:left;padding:10px 11px 9px;border-radius:16px;
+  position:relative;min-width:0;text-align:left;padding:14px 14px 12px;border-radius:19px;
   background:var(--t);border:1.8px solid transparent;box-shadow:var(--shadow);
   transition:transform .12s ease, border-color .15s ease;overflow:hidden
 }
@@ -131,15 +131,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .crown{position:absolute;top:5px;right:4px;font-size:15px;line-height:1;transform:rotate(12deg);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.14))}
 .m-top{display:flex;align-items:center;gap:7px;min-width:0;margin-top:2px}
 .m-emoji{
-  flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
-  background:rgba(255,255,255,.72);font-size:17px;line-height:1
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.72);font-size:21px;line-height:1
 }
 @media (prefers-color-scheme: dark){ .m-emoji{background:rgba(255,255,255,.10)} }
-.m-name{font-family:"Jua",system-ui,sans-serif;font-size:14.5px;min-width:0;padding-right:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.m-name{font-family:"Jua",system-ui,sans-serif;font-size:17px;min-width:0;padding-right:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .m-pts{display:flex;align-items:baseline;gap:1px;margin-top:5px}
-.m-pts .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:21px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
-.m-pts .p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;font-weight:700;color:var(--ink2)}
-.m-day{margin-top:4px;font-size:10.5px;font-weight:700;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-pts .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:27px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.m-pts .p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.m-day{margin-top:5px;font-size:11px;font-weight:700;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filterbar{display:flex;align-items:center;gap:8px;padding:9px 16px 0;font-size:11.5px;color:var(--ink2)}
 .filterbar .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .filterbar .clr{margin-left:auto;flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:11px;font-weight:700;color:var(--ink2)}
@@ -209,11 +209,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .dots:active{background:var(--panel2)}
 
 /* ── 보상 상점 ───────────────────────── */
-.bal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:4px}
+.bal{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:4px}
 .bal-i{min-width:0;text-align:center;padding:7px 3px;border-radius:12px;background:var(--t);border:1.4px solid transparent}
-.bal-i .e{font-size:15px;line-height:1.2}
-.bal-i .n{font-size:9.5px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bal-i .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:700;margin-top:1px}
+.bal-i .e{font-size:18px;line-height:1.2}
+.bal-i .n{font-size:11px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal-i .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;font-weight:700;margin-top:2px}
 .rew{
   display:flex;align-items:center;gap:10px;min-width:0;padding:10px 9px 10px 12px;margin-bottom:8px;
   background:var(--panel);border:1.6px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
@@ -330,6 +330,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cmp-side .bar i{display:block;height:100%;border-radius:999px;background:var(--c)}
 .cmp-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px}
 .cmp-mid .crown{font-size:14px;line-height:1}
+.cmp-fixed{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 0;
+  padding:9px 12px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);
+  font-family:"Jua",system-ui,sans-serif;font-size:15px;color:var(--ink)
+}
+.cmp-fixed .e{font-size:17px;line-height:1}
+.cmp-fixed .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-fixed .vs{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.02em;flex:0 0 auto}
 .cmp-mid .gv{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;color:var(--ink);line-height:1.15;white-space:nowrap}
 .cmp-mid .gk{font-size:8.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
 .cmp-tbl{background:var(--panel);border:1.6px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
@@ -466,6 +474,8 @@ var FAMILY = [
   { id:'m3', name:'첫째', emoji:'🧒🏻' },
   { id:'m4', name:'둘째', emoji:'🐣' }
 ];
+/* 점수·보상·비교는 아이들(첫째 m3 · 둘째 m4)만 */
+var KID_IDS = ['m3', 'm4'];
 var EMOJIS = ['👨🏻‍💻','👩🏻‍🎨','🧒🏻','🐣','👦🏻','👧🏻','👶🏻','🧑🏻','👨🏻','👩🏻','🐻','🐰','🦊','🐼','🐯','🦄','🐶','🐱','🐨','🦁','🐷','🐥','⭐','🍀'];
 var REWARD_ICONS = ['🎁','🍦','🍿','⏰','🍽️','🎮','🧸','📚','💰','🎡'];
 var POINT_CHOICES = [10,20,30,50,100];
@@ -476,6 +486,16 @@ var ui = { tab:'mission', filter:null, cal:{ y:0, m:0 }, sel:'', sheet:null, cmp
 var el = {};
 var lastSig = '';
 var toastTimer = null;
+
+/* 점수화·보상 대상 = 첫째·둘째만 (아빠·엄마 제외) */
+function kidMembers(){
+  var out = [];
+  for (var i = 0; i < S.members.length; i++) {
+    if (KID_IDS.indexOf(S.members[i].id) !== -1) out.push(S.members[i]);
+  }
+  return out.length ? out : S.members.slice(0, 2);
+}
+function isKid(id){ return KID_IDS.indexOf(id) !== -1; }
 
 /* ═════════════════════════════════════════════════
    1. 저장 — Firebase Realtime Database (REST · fetch만 사용)
@@ -893,8 +913,8 @@ function toast(msg){
    3. 화면 틀 · 다시 그리기
    ═════════════════════════════════════════════════ */
 function totalPoints(){
-  var p = 0;
-  for (var i = 0; i < S.members.length; i++) p += pointsOf(S.members[i].id);
+  var p = 0, ks = kidMembers();
+  for (var i = 0; i < ks.length; i++) p += pointsOf(ks[i].id);
   return p;
 }
 function upcomingImportant(){
@@ -985,10 +1005,11 @@ function renderHeader(){
 }
 
 function renderBoard(){
-  var max = 0, i;
-  for (i = 0; i < S.members.length; i++) max = Math.max(max, pointsOf(S.members[i].id));
+  var max = 0, i, ks = kidMembers();
+  for (i = 0; i < ks.length; i++) max = Math.max(max, pointsOf(ks[i].id));
   el.board.replaceChildren();
-  S.members.forEach(function(m){
+  el.board.setAttribute('data-count', String(ks.length));
+  ks.forEach(function(m){
     var p = pointsOf(m.id);
     var n = todayEarnCount(m.id);
     var card = h('button', {
@@ -1119,7 +1140,7 @@ function doneLine(t){
 }
 
 function taskCard(t){
-  var who = (t.assignee === 'all') ? null : byId(t.assignee);
+  var who = (t.assignee === 'all' || !isKid(t.assignee)) ? null : byId(t.assignee);
   var card = h('div', {
     cls: 'task ' + (who ? 'c' + (who.idx + 1) : 'c0') + (t.done ? ' done' : ''),
     attr: { 'data-role':'task', 'data-task':t.id }
@@ -1159,7 +1180,7 @@ function taskCard(t){
 function buildShop(){
   var wrap = h('div');
   var bal = h('div', { cls:'bal' });
-  S.members.forEach(function(m){
+  kidMembers().forEach(function(m){
     var box = h('div', { cls:'bal-i c' + (m.idx + 1) });
     box.appendChild(h('div', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
     box.appendChild(h('div', { cls:'n', text:m.name }));
@@ -1188,7 +1209,7 @@ function buildShop(){
   }
   var sorted = S.rewards.slice().sort(function(a, b){ return a.cost - b.cost; });
   sorted.forEach(function(r){ wrap.appendChild(rewardCard(r)); });
-  wrap.appendChild(h('div', { cls:'h-sub', text:'포인트는 모은 만큼만 쓸 수 있어요 · 사용하면 기록에 남아요' }));
+  wrap.appendChild(h('div', { cls:'h-sub', text:'보상은 첫째 · 둘째만 쓸 수 있어요 · 모은 만큼만 쓸 수 있고 사용하면 기록에 남아요' }));
   return wrap;
 }
 
@@ -1545,8 +1566,9 @@ function cmpRecentCol(m, st){
 }
 function buildCompare(){
   var wrap = h('div', { cls:'cmp-wrap' });
-  var A = byId(ui.cmp.a) || S.members[2] || S.members[0] || null;
-  var B = byId(ui.cmp.b) || S.members[3] || S.members[1] || null;
+  var ks = kidMembers();
+  var A = byId('m3') || ks[0] || null;
+  var B = byId('m4') || ks[1] || ks[0] || null;
   if (!A || !B) {
     var non = h('div', { cls:'empty' });
     non.appendChild(h('span', { cls:'big', text:'📊' }));
@@ -1555,8 +1577,8 @@ function buildCompare(){
     return wrap;
   }
   if (A.id === B.id) {
-    for (var i = 0; i < S.members.length; i++) {
-      if (S.members[i].id !== A.id) { B = S.members[i]; break; }
+    for (var i = 0; i < ks.length; i++) {
+      if (ks[i].id !== A.id) { B = ks[i]; break; }
     }
   }
   ui.cmp.a = A.id;
@@ -1568,18 +1590,13 @@ function buildCompare(){
   head.appendChild(h('span', { cls:'cnt', text:'기록 기준' }));
   wrap.appendChild(head);
 
-  var pick = h('div', { cls:'cmp-pick' });
-  pick.appendChild(cmpSel('a', A));
-  var vs = h('button', { cls:'cmp-vs', attr:{ type:'button', 'data-role':'cmp-swap', 'aria-label':'두 사람 자리 바꾸기' }, text:'VS' });
-  vs.addEventListener('click', function(){
-    var t = ui.cmp.a;
-    ui.cmp.a = ui.cmp.b;
-    ui.cmp.b = t;
-    render();
-  });
-  pick.appendChild(vs);
-  pick.appendChild(cmpSel('b', B));
-  wrap.appendChild(pick);
+  var fixed = h('div', { cls:'cmp-fixed' });
+  fixed.appendChild(h('span', { cls:'e', text:A.emoji, attr:{ 'aria-hidden':'true' } }));
+  fixed.appendChild(h('span', { cls:'n', text:A.name }));
+  fixed.appendChild(h('span', { cls:'vs', text:'VS' }));
+  fixed.appendChild(h('span', { cls:'e', text:B.emoji, attr:{ 'aria-hidden':'true' } }));
+  fixed.appendChild(h('span', { cls:'n', text:B.name }));
+  wrap.appendChild(fixed);
 
   var lead = (sa.p > sb.p) ? 'a' : (sb.p > sa.p ? 'b' : '');
   var mx = Math.max(0, sa.p, sb.p);
@@ -1657,32 +1674,6 @@ function buildCompare(){
   wrap.appendChild(h('div', { cls:'cmp-note', text:'포인트 기록으로 계산해요 · 이번 주는 월요일부터 오늘까지 · 현재 보유 = 모은 포인트 − 보상 사용' }));
   return wrap;
 }
-function cmpPickSheet(side){
-  var cur = (side === 'a') ? ui.cmp.a : ui.cmp.b;
-  var other = (side === 'a') ? ui.cmp.b : ui.cmp.a;
-  openSheet(function(box){
-    box.appendChild(h('h3', { text: side === 'a' ? '왼쪽에 누구?' : '오른쪽에 누구?' }));
-    box.appendChild(h('p', { cls:'sub', text:'두 사람을 골라 포인트를 나란히 볼 수 있어요' }));
-    S.members.forEach(function(m){
-      var picked = (m.id === cur);
-      var b = h('button', {
-        cls: 'pickrow c' + (m.idx + 1),
-        attr: { type:'button', 'data-role':'cmp-pick', 'data-member':m.id, 'aria-pressed': String(picked) }
-      });
-      if (m.id === other) b.setAttribute('disabled', 'disabled');
-      b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
-      b.appendChild(h('span', { cls:'nm', text:m.name }));
-      b.appendChild(h('span', { cls:'v', text:fmtNum(pointsOf(m.id)) + 'P' }));
-      b.addEventListener('click', function(){
-        if (m.id === other) return;
-        if (side === 'a') ui.cmp.a = m.id; else ui.cmp.b = m.id;
-        closeSheet();
-        render();
-      });
-      box.appendChild(b);
-    });
-  });
-}
 
 /* ═════════════════════════════════════════════════
    8. 시트(모달) 공통
@@ -1732,11 +1723,11 @@ function confirmSheet(title, sub, onYes, yesLabel, danger){
    9. 미션 동작
    ═════════════════════════════════════════════════ */
 function completeFlow(t){
-  if (t.assignee !== 'all') { completeTask(t, t.assignee); return; }
+  if (t.assignee !== 'all' && isKid(t.assignee)) { completeTask(t, t.assignee); return; }
   openSheet(function(box){
     box.appendChild(h('h3', { text:'누가 했어요?' }));
     box.appendChild(h('p', { cls:'sub', text:t.title + ' · +' + fmtNum(t.points) + 'P' }));
-    S.members.forEach(function(m){
+    kidMembers().forEach(function(m){
       var b = h('button', { cls:'pickrow c' + (m.idx + 1), attr:{ type:'button', 'data-role':'pick-member', 'data-member':m.id } });
       b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
       b.appendChild(h('span', { cls:'nm', text:m.name }));
@@ -1748,7 +1739,7 @@ function completeFlow(t){
 }
 function completeTask(t, mid){
   var m = byId(mid);
-  if (!m) return;
+  if (!m || !isKid(mid)) return;
   var cur = readObj(KEY.t + t.id);
   if (cur && cur.done) { closeSheet(); render(); toast('이미 완료했어요'); return; }
   var log = {
@@ -1838,8 +1829,8 @@ function taskSheet(t){
     titleIn.value = f.title;
     box.appendChild(field('할 일', [titleIn]));
 
-    var whoItems = [{ value:'all', label:'누구나', cls:'c0' }];
-    S.members.forEach(function(m){
+    var whoItems = [{ value:'all', label:'누구나 (아이들)', cls:'c0' }];
+    kidMembers().forEach(function(m){
       whoItems.push({ value:m.id, label:m.emoji + ' ' + m.name, cls:'c' + (m.idx + 1) });
     });
     box.appendChild(field('담당', [chipGroup(whoItems, function(){ return f.assignee; }, function(v){ f.assignee = v; })]));
@@ -1872,7 +1863,7 @@ function taskSheet(t){
   });
 }
 function taskActionSheet(t){
-  var who = (t.assignee === 'all') ? null : byId(t.assignee);
+  var who = (t.assignee === 'all' || !isKid(t.assignee)) ? null : byId(t.assignee);
   openSheet(function(box){
     box.appendChild(h('h3', { text:t.title }));
     box.appendChild(h('p', {
@@ -1918,7 +1909,7 @@ function spendSheet(r){
     var go = h('button', { cls:'btn primary', attr:{ type:'button', 'data-role':'spend-confirm' }, text:'멤버를 골라 주세요' });
     go.disabled = true;
     var chosen = { id:null };
-    S.members.forEach(function(m){
+    kidMembers().forEach(function(m){
       var p = pointsOf(m.id);
       var ok = p >= r.cost;
       var b = h('button', { cls:'pickrow c' + (m.idx + 1), attr:{ type:'button', 'data-role':'pick-member', 'data-member':m.id, 'aria-pressed':'false' } });
@@ -2136,7 +2127,7 @@ function memberSheet(){
   var rows = S.members.map(function(m){ return { id:m.id, idx:m.idx, name:m.name, emoji:m.emoji }; });
   openSheet(function(box){
     box.appendChild(h('h3', { text:'우리 가족' }));
-    box.appendChild(h('p', { cls:'sub', text:'이름과 얼굴(이모지)을 우리 가족 것으로 바꿔 보세요' }));
+    box.appendChild(h('p', { cls:'sub', text:'이름과 얼굴(이모지)을 바꿔 보세요 · 점수·보상은 첫째·둘째만 쌓여요' }));
     var pickers = [];
     rows.forEach(function(r, i){
       var row = h('div', { cls:'mrow' });
