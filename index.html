@@ -790,6 +790,16 @@ function readObj(name){
   if (raw === null || raw === undefined) return null;
   try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
 }
+/* 할 일 목록 — fp_t_ 로 시작하지만 답·사진 키(fp_ta_)는 큰 값이라 건너뛴다 */
+function readTaskList(){
+  var keys = lsKeys(KEY.t), out = [];
+  for (var i = 0; i < keys.length; i++) {
+    if (keys[i].indexOf(KEY.ta) === 0) continue;
+    var o = readObj(keys[i]);
+    if (o && typeof o.id === 'string' && o.id) out.push(o);
+  }
+  return out;
+}
 function readList(prefix){
   var keys = lsKeys(prefix), out = [];
   for (var i = 0; i < keys.length; i++) {
@@ -863,7 +873,7 @@ function load(){
       emoji: (typeof o.emoji === 'string' && o.emoji.trim()) ? o.emoji.trim() : d.emoji
     });
   }
-  var raw = readList(KEY.t), out = [], j, t;
+  var raw = readTaskList(), out = [], j, t;
   for (j = 0; j < raw.length; j++) {
     t = raw[j];
     if (typeof t.title !== 'string' || !t.title.trim()) continue;
