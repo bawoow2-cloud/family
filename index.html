@@ -301,6 +301,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lrow .dl{flex:0 0 auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:700;text-align:right}
 .lrow .dl.plus{color:var(--earn)}
 .lrow .dl.minus{color:var(--spend)}
+/* 칠판 문제 · 내가 쓴 답 · 사진 썸네일 */
+.lrow.rich{align-items:flex-start}
+.lrow.rich .av{margin-top:1px}
+.lrow .ans{display:flex;align-items:baseline;gap:4px;min-width:0;margin-top:3px;font-size:11px;font-weight:700;color:var(--ink2);line-height:1.35;word-break:break-word}
+.lrow .ans b{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+.lrow .th{flex:0 0 auto;width:38px;height:38px;border-radius:9px;overflow:hidden;border:1.3px solid var(--line);background:var(--panel2);padding:0;line-height:0}
+.lrow .th img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ── 포인트 비교(첫째·둘째) ───────────── */
 .cmp-wrap{max-width:560px;margin:0 auto}
@@ -432,6 +439,54 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .chalk-btn .p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;opacity:.85;letter-spacing:-.02em}
 .chalk-btn.done{border-style:solid;border-color:rgba(160,232,176,.45);background:rgba(110,196,130,.16);color:#B9EFC2;animation:pop .3s ease-out}
 .chalk-foot{margin:8px 1px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;color:#A9A38D}
+/* 칠판 문제 · 아이별 답 입력 · 사진 */
+.chalk-kid{margin-top:7px;padding:7px 8px 8px;border-radius:11px;min-width:0;background:rgba(0,0,0,.17);border:1px solid rgba(255,255,255,.09)}
+.chalk-kid .chalk-row{margin-top:0}
+.chalk-tools{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+.chalk-ans{
+  flex:1 1 auto;min-width:0;height:34px;border-radius:9px;padding:0 10px;
+  border:1.3px dashed rgba(244,241,228,.34);background:rgba(0,0,0,.22);color:#F8F5E7;
+  font-family:"Gaegu","Jua",system-ui,sans-serif;font-size:16px;line-height:1.2;
+  -webkit-appearance:none;appearance:none
+}
+.chalk-ans::placeholder{color:#9E9987;font-size:14px}
+.chalk-ans:focus{outline:none;border-color:rgba(255,214,102,.72);background:rgba(0,0,0,.3)}
+.chalk-cam{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px;padding:0 9px;border-radius:9px;
+  border:1.3px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#F3EFDD;
+  font-family:"Jua",system-ui,sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap
+}
+.chalk-cam:active{transform:scale(.95)}
+.chalk-cam[disabled]{opacity:.6}
+.chalk-thumb{
+  flex:0 0 auto;width:38px;height:38px;border-radius:9px;overflow:hidden;padding:0;line-height:0;
+  border:1.4px solid rgba(255,214,102,.6);background:rgba(0,0,0,.3)
+}
+.chalk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.chalk-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0;left:0;bottom:0}
+.chalk-hint{display:none;margin:5px 1px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;color:#A9E3B9}
+.chalk-hint[data-on="1"]{display:block}
+
+/* ── 칠판 문제 사진 크게 보기 ─────────────── */
+.lb{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.lb-back{position:absolute;inset:0;background:rgba(12,10,8,.87);animation:fade .18s ease-out}
+.lb-card{
+  position:relative;width:100%;max-width:520px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:8px;padding:11px;border-radius:18px;
+  background:#1E2622;border:1px solid rgba(255,255,255,.13);box-shadow:0 20px 50px rgba(0,0,0,.55);animation:pop .2s ease-out
+}
+.lb-hd{display:flex;align-items:center;gap:6px;min-width:0;font-family:"Jua",system-ui,sans-serif;font-size:13px;color:#F3EFDD}
+.lb-hd .d{flex:0 0 auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;color:#BEB8A2}
+.lb-hd .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-x{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:#DAD5C3;font-size:14px;line-height:1}
+.lb-img{width:100%;max-height:56vh;object-fit:contain;border-radius:12px;background:#101512;display:block}
+.lb-memo{margin:0;font-family:"Gaegu","Jua",system-ui,sans-serif;font-size:15px;line-height:1.45;color:#F8F5E7;word-break:break-word;white-space:pre-wrap}
+.lb-row{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:11px;color:#C9C3AC}
+.lb-row b{flex:0 0 auto;font-family:"Jua",system-ui,sans-serif;font-size:11.5px;font-weight:700;color:#FFD666}
+.lb-ans{font-family:"Gaegu","Jua",system-ui,sans-serif;font-size:16px;color:#F8F5E7;word-break:break-word}
+.lb-acts{display:flex;gap:7px;margin-top:2px}
+.lb-acts .chalk-cam{flex:1 1 0;height:38px;font-size:13px}
+.lb-acts .chalk-cam.del{border-color:rgba(240,134,107,.5);color:#F5B2A2;background:rgba(240,134,107,.12)}
 
 /* ── 시트(모달) ───────────────────────── */
 .backdrop{position:fixed;inset:0;z-index:60;background:rgba(35,26,12,.44);animation:fade .18s ease-out}
@@ -567,19 +622,38 @@ var syncOff = false, pollBusy = false, appStarted = false, lastRev = null;
 
 function hasOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function toStr(v){ return (typeof v === 'string') ? v : JSON.stringify(v); }
+
+/* 로컬 미러(localStorage) — 서버를 못拽하는 곳(피클 미니앱 화면 등)에서도 최근 값을 보이게 */
+var MIRROR_ON = (function(){ try { localStorage.setItem('fp__probe', '1'); localStorage.removeItem('fp__probe'); return true; } catch (e) { return false; } })();
+function mirrorSet(k, v){ if (!MIRROR_ON) return; try { localStorage.setItem(k, v); } catch (e) { mirrorTrim(); try { localStorage.setItem(k, v); } catch (e2) {} } }
+function mirrorDel(k){ if (!MIRROR_ON) return; try { localStorage.removeItem(k); } catch (e) {} }
+function mirrorTrim(){ try { var chs = [], i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(KEY.ch) === 0) chs.push(k); } chs.sort(); for (i = 0; i < chs.length - 2; i++) localStorage.removeItem(chs[i]); } catch (e) {} }
+function mirrorLoad(){
+  if (!MIRROR_ON) return;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('fp_') === 0 && !hasOwn(STORE, k)) STORE[k] = localStorage.getItem(k);
+    }
+  } catch (e) {}
+}
 function lsGet(name){ return hasOwn(STORE, name) ? STORE[name] : null; }
-function lsSet(name, val){ STORE[name] = String(val); sendKey(name); return true; }
-function lsDel(name){ delete STORE[name]; sendKey(name); }
+function lsSet(name, val){ STORE[name] = String(val); mirrorSet(name, String(val)); sendKey(name); return true; }
+function lsDel(name){ delete STORE[name]; mirrorDel(name); sendKey(name); }
 function lsKeys(prefix){
   var out = [], k;
   for (k in STORE) { if (hasOwn(STORE, k) && k.indexOf(prefix) === 0) out.push(k); }
   return out;
 }
 function dbUrl(key){ return DB_ROOT + '/' + encodeURIComponent(key) + '.json'; }
+var everSynced = false;
 function setSync(ok){
   syncOff = !ok;
+  if (ok) everSynced = true;
   var b = document.getElementById('syncbadge');
-  if (b) b.setAttribute('data-on', ok ? '0' : '1');
+  if (!b) return;
+  b.textContent = ok ? '' : (everSynced ? '서버 연결 끊김 · 다시 연결 중' : '오프라인 · 이 기기에 저장 중');
+  b.setAttribute('data-on', ok ? '0' : '1');
 }
 function revStamp(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 /* 한 항목 쓰기 = 그 키 + _rev 를 한 번의 PATCH(멀티패스)로 → 원자적, 다른 키는 안 건드림 */
@@ -622,6 +696,19 @@ function mergeServer(data){
     if (pending[k] === null) delete next[k]; else next[k] = pending[k];
   }
   STORE = next;
+  /* 로컬 미러도 서버 값에 맞춰 둔다 */
+  if (MIRROR_ON) {
+    var mk, i2, lk;
+    for (mk in next) if (hasOwn(next, mk)) mirrorSet(mk, next[mk]);
+    try {
+      for (i2 = localStorage.length - 1; i2 >= 0; i2--) {
+        lk = localStorage.key(i2);
+        if (!lk || lk.indexOf('fp_') !== 0) continue;
+        if (hasOwn(next, lk) || hasOwn(pending, lk)) continue;
+        localStorage.removeItem(lk);
+      }
+    } catch (e) {}
+  }
 }
 function fetchStore(){
   return fetch(DB_ROOT + '.json', { cache: 'no-store' }).then(function(r){
@@ -637,6 +724,11 @@ function fetchRev(){
 }
 /* 3초마다 작은 _rev 만 확인 → 바뀐 게 있을 때만 전체를 받아옴 (무료 사용량 절약) */
 var pollTick = 0;
+/* 답을 적는 중에는 화면을 다시 그리지 않는다(입력 중인 글자가 날아가지 않게) */
+function typingChalk(){
+  var a = document.activeElement;
+  return !!(a && a.className && String(a.className).indexOf('chalk-ans') !== -1);
+}
 function poll(){
   if (pollBusy || ui.sheet) return;
   pollBusy = true;
@@ -648,7 +740,7 @@ function poll(){
     if (rev === lastRev && !needFull) return null;
     return fetchStore().then(function(data){
       mergeServer(data);
-      if (!ui.sheet && sig() !== lastSig) render();
+      if (!ui.sheet && !typingChalk() && sig() !== lastSig) render();
     });
   }).catch(function(){ setSync(false); }).then(function(){ pollBusy = false; });
 }
@@ -1234,6 +1326,7 @@ function taskCard(t){
    · 문제 메모는 날짜별 키(fp_ch_<날짜>)에 저장 (없어도 아이는 그냥 체크 가능)
    ═════════════════════════════════════════════════ */
 function chalkRef(dateStr, mid){ return 'chalk-' + dateStr + '-' + mid; }
+var chalkJustDone = 0;   /* 방금 완료한 직후의 두 번째 탭은 되돌리기 창을 열지 않게 */
 function chalkLogOf(mid, dateStr){
   for (var i = 0; i < S.logs.length; i++) {
     var l = S.logs[i];
@@ -1242,19 +1335,228 @@ function chalkLogOf(mid, dateStr){
   return null;
 }
 function chalkDone(mid){ return !!chalkLogOf(mid, isoToday()); }
-function chalkNote(dateStr){
+function chalkRec(dateStr){
   var o = readObj(KEY.ch + dateStr);
-  return (o && typeof o.memo === 'string') ? o.memo : '';
+  return (o && typeof o === 'object') ? o : {};
 }
-function saveChalkNote(dateStr, memo){
-  var m = String(memo || '').trim();
-  if (!m) { if (lsGet(KEY.ch + dateStr) !== null) lsDel(KEY.ch + dateStr); return; }
-  var cur = readObj(KEY.ch + dateStr) || {};
-  lsSet(KEY.ch + dateStr, JSON.stringify({
-    id: dateStr,
-    memo: m.slice(0, 120),
-    createdAt: cur.createdAt || new Date().toISOString()
-  }));
+function chalkNote(dateStr){
+  var o = chalkRec(dateStr);
+  return (typeof o.memo === 'string') ? o.memo : '';
+}
+function chalkAnswer(dateStr, mid){
+  var o = chalkRec(dateStr);
+  var a = (o.answers && typeof o.answers === 'object') ? o.answers[mid] : '';
+  return (typeof a === 'string') ? a : '';
+}
+function chalkPhoto(dateStr, mid){
+  var o = chalkRec(dateStr);
+  var p = (o.photos && typeof o.photos === 'object') ? o.photos[mid] : '';
+  return (typeof p === 'string' && p.indexOf('data:image/') === 0) ? p : '';
+}
+function chalkPhotoAt(dateStr, mid){
+  var o = chalkRec(dateStr);
+  var a = (o.photoAt && typeof o.photoAt === 'object') ? o.photoAt[mid] : '';
+  return (typeof a === 'string') ? a : '';
+}
+/* fp_ch_<날짜> 한 키 = 그날 칠판 문제(memo) · 아이별 답(answers) · 아이별 사진(photos, dataURL)
+   · 쓰기 전에 서버 값을 한 번 읽어 합침 → 다른 아이 폰에서 방금 올린 답·사진을 덮지 않음 */
+function chalkSave(dateStr, patch, done){
+  var key = KEY.ch + dateStr;
+  fetch(dbUrl(key), { cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; })
+  .catch(function(){ return null; })
+  .then(function(remote){
+    var cur = null;
+    if (remote && typeof remote === 'object') cur = remote;
+    else if (typeof remote === 'string' && remote) { try { cur = JSON.parse(remote); } catch (e) {} }
+    if (!cur || typeof cur !== 'object') cur = readObj(key) || {};
+    var now = new Date().toISOString();
+    cur.id = dateStr;
+    cur.createdAt = cur.createdAt || now;
+    if (patch.memo !== undefined) {
+      var m = String(patch.memo || '').trim().slice(0, 120);
+      if (m) cur.memo = m; else delete cur.memo;
+    }
+    if (patch.mid) {
+      if (patch.answer !== undefined) {
+        var a = String(patch.answer || '').trim().slice(0, 40);
+        if (a) {
+          cur.answers = (cur.answers && typeof cur.answers === 'object') ? cur.answers : {};
+          cur.answerAt = (cur.answerAt && typeof cur.answerAt === 'object') ? cur.answerAt : {};
+          cur.answers[patch.mid] = a;
+          cur.answerAt[patch.mid] = now;
+        } else {
+          if (cur.answers && typeof cur.answers === 'object') { delete cur.answers[patch.mid]; if (!Object.keys(cur.answers).length) delete cur.answers; }
+          if (cur.answerAt && typeof cur.answerAt === 'object') { delete cur.answerAt[patch.mid]; if (!Object.keys(cur.answerAt).length) delete cur.answerAt; }
+        }
+      }
+      if (patch.photo !== undefined) {
+        var p = (typeof patch.photo === 'string' && patch.photo.indexOf('data:image/') === 0) ? patch.photo : '';
+        if (p) {
+          cur.photos = (cur.photos && typeof cur.photos === 'object') ? cur.photos : {};
+          cur.photoAt = (cur.photoAt && typeof cur.photoAt === 'object') ? cur.photoAt : {};
+          cur.photos[patch.mid] = p;
+          cur.photoAt[patch.mid] = now;
+        } else {
+          if (cur.photos && typeof cur.photos === 'object') { delete cur.photos[patch.mid]; if (!Object.keys(cur.photos).length) delete cur.photos; }
+          if (cur.photoAt && typeof cur.photoAt === 'object') { delete cur.photoAt[patch.mid]; if (!Object.keys(cur.photoAt).length) delete cur.photoAt; }
+        }
+      }
+    }
+    var has = (typeof cur.memo === 'string' && cur.memo.trim()) ||
+      (cur.answers && Object.keys(cur.answers).length) ||
+      (cur.photos && Object.keys(cur.photos).length);
+    if (!has) { if (lsGet(key) !== null) lsDel(key); }
+    else { cur.updatedAt = now; lsSet(key, JSON.stringify(cur)); }
+    if (done) done();
+  });
+}
+function saveChalkNote(dateStr, memo){ chalkSave(dateStr, { memo:memo }); }
+
+/* ── 내가 쓴 답 ─────────────────────────── */
+function chalkAnswerInput(mid){
+  var list = document.querySelectorAll('[data-role="chalk-answer"]');
+  for (var i = 0; i < list.length; i++) if (list[i].getAttribute('data-member') === mid) return list[i];
+  return null;
+}
+function chalkHint(mid, text, keep){
+  var list = document.querySelectorAll('[data-role="chalk-hint"]');
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].getAttribute('data-member') !== mid) continue;
+    var n = list[i];
+    if (!text) { n.setAttribute('data-on', '0'); n.textContent = ''; return; }
+    n.setAttribute('data-on', '1');
+    n.textContent = text;
+    if (!keep) setTimeout(function(){ n.setAttribute('data-on', '0'); }, 1700);
+    return;
+  }
+}
+function saveChalkAnswer(mid, val){
+  var day = isoToday();
+  var next = String(val || '').trim().slice(0, 40);
+  if (next === chalkAnswer(day, mid)) return;
+  chalkHint(mid, '저장 중…', true);
+  chalkSave(day, { mid:mid, answer:next }, function(){
+    chalkHint(mid, next ? '답 저장됨 ✓' : '답을 지웠어요', false);
+  });
+}
+
+/* ── 사진: 브라우저에서 바로 줄이고(긴 변 960px · JPEG 0.72) dataURL로 저장 ── */
+var PHOTO_MAX = 960, PHOTO_Q = 0.72, PHOTO_CHARS = 140000;
+function compressChalkPhoto(file, cb){
+  var url = null, img = new Image();
+  function fail(){ try { if (url) URL.revokeObjectURL(url); } catch (e) {} cb(null); }
+  try { url = URL.createObjectURL(file); } catch (e) { fail(); return; }
+  img.onload = function(){
+    try {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { fail(); return; }
+      var sc = Math.min(1, PHOTO_MAX / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * sc)), chh = Math.max(1, Math.round(h * sc));
+      var cv = document.createElement('canvas');
+      cv.width = cw;
+      cv.height = chh;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#FFFFFF';
+      cx.fillRect(0, 0, cw, chh);
+      cx.drawImage(img, 0, 0, cw, chh);
+      var q = PHOTO_Q, data = cv.toDataURL('image/jpeg', q), guard = 0;
+      while (data.length > PHOTO_CHARS && q > 0.42 && guard++ < 7) { q -= 0.08; data = cv.toDataURL('image/jpeg', q); }
+      if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+      if (!data || data.indexOf('data:image/jpeg') !== 0) { cb(null); return; }
+      cb(data);
+    } catch (e) { fail(); }
+  };
+  img.onerror = fail;
+  img.src = url;
+}
+function pickChalkPhoto(file, mid, btn){
+  if (!file) return;
+  if (!/^image\//.test(String(file.type || ''))) { toast('사진 파일만 올릴 수 있어요'); return; }
+  if (file.size > 15 * 1024 * 1024) { toast('사진이 너무 커요 · 15MB 이하로 올려 주세요'); return; }
+  var m = byId(mid);
+  if (btn) { btn.setAttribute('disabled', 'disabled'); btn.textContent = '올리는 중…'; }
+  compressChalkPhoto(file, function(data){
+    if (!data) {
+      if (btn) { btn.removeAttribute('disabled'); btn.textContent = '📷 사진'; }
+      toast('사진을 읽지 못했어요 · 다시 찍어 주세요');
+      return;
+    }
+    /* 사진을 올리면 화면을 다시 그리므로, 아직 안 저장된 답도 같이 저장 */
+    var patch = { mid:mid, photo:data };
+    var inp = chalkAnswerInput(mid);
+    if (inp) {
+      var typed = String(inp.value || '').trim().slice(0, 40);
+      if (typed !== chalkAnswer(isoToday(), mid)) patch.answer = typed;
+    }
+    chalkSave(isoToday(), patch, function(){
+      render();
+      toast((m ? m.name + ' ' : '') + '칠판 문제 사진을 올렸어요 📷');
+    });
+  });
+}
+
+/* ── 사진 크게 보기(라이트박스) ───────────────── */
+function closeLightbox(){
+  var b = document.getElementById('chalk-lb');
+  if (b && b.parentNode) b.parentNode.removeChild(b);
+  if (!ui.sheet) document.body.classList.remove('sheet-open');
+}
+function openChalkPhoto(dateStr, mid){
+  var photo = chalkPhoto(dateStr, mid);
+  if (!photo) return;
+  closeLightbox();
+  var m = byId(mid);
+  var d = parseYMD(dateStr) || new Date();
+  var memo = chalkNote(dateStr), ans = chalkAnswer(dateStr, mid), at = chalkPhotoAt(dateStr, mid);
+  var wrap = h('div', { cls:'lb', attr:{ id:'chalk-lb', role:'dialog', 'aria-modal':'true', 'data-role':'chalk-photo' } });
+  var back = h('div', { cls:'lb-back', attr:{ 'aria-hidden':'true' } });
+  back.addEventListener('click', closeLightbox);
+  wrap.appendChild(back);
+  var card = h('div', { cls:'lb-card' });
+  var hd = h('div', { cls:'lb-hd' });
+  hd.appendChild(h('span', { cls:'d', text:(d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')' }));
+  hd.appendChild(h('span', { cls:'n', text:(m ? m.emoji + ' ' + m.name : '') }));
+  var x = h('button', { cls:'lb-x', attr:{ type:'button', 'data-role':'chalk-photo-close', 'aria-label':'닫기' }, text:'✕' });
+  x.addEventListener('click', closeLightbox);
+  hd.appendChild(x);
+  card.appendChild(hd);
+  var im = h('img', { cls:'lb-img', attr:{ alt:'칠판 문제 사진' } });
+  im.src = photo;
+  card.appendChild(im);
+  if (memo) card.appendChild(h('p', { cls:'lb-memo', text:'🖍️ ' + memo }));
+  if (ans) {
+    var r = h('div', { cls:'lb-row' });
+    r.appendChild(h('b', { text:'내가 쓴 답' }));
+    r.appendChild(h('span', { cls:'lb-ans', text:ans }));
+    card.appendChild(r);
+  }
+  if (at) card.appendChild(h('div', { cls:'lb-row', text:'📷 ' + stampLabel(at) + ' 촬영' }));
+  if (dateStr === isoToday()) {
+    var fileIn = h('input', { cls:'chalk-file', attr:{ type:'file', accept:'image/*', capture:'environment' } });
+    fileIn.addEventListener('change', function(){
+      var f = fileIn.files && fileIn.files[0];
+      closeLightbox();
+      pickChalkPhoto(f, mid, null);
+    });
+    card.appendChild(fileIn);
+    var acts = h('div', { cls:'lb-acts' });
+    var again = h('button', { cls:'chalk-cam', attr:{ type:'button', 'data-role':'chalk-photo-retake' }, text:'📷 다시 찍기' });
+    again.addEventListener('click', function(){ fileIn.click(); });
+    acts.appendChild(again);
+    var del = h('button', { cls:'chalk-cam del', attr:{ type:'button', 'data-role':'chalk-photo-delete' }, text:'사진 지우기' });
+    del.addEventListener('click', function(){
+      closeLightbox();
+      confirmSheet('사진을 지울까요?', (m ? m.name + ' · ' : '') + '칠판 문제 사진을 지워요', function(){
+        closeSheet();
+        chalkSave(dateStr, { mid:mid, photo:'' }, function(){ render(); toast('사진을 지웠어요'); });
+      }, '사진 지우기');
+    });
+    acts.appendChild(del);
+    card.appendChild(acts);
+  }
+  wrap.appendChild(card);
+  document.body.appendChild(wrap);
+  document.body.classList.add('sheet-open');
 }
 function completeChalk(mid){
   var m = byId(mid);
@@ -1265,6 +1567,7 @@ function completeChalk(mid){
     id: uid('l'), kind:'earn', member:mid, amount:500,
     label:'오늘의 칠판 문제', at: new Date().toISOString(), ref: chalkRef(day, mid)
   });
+  chalkJustDone = Date.now();
   render();
   toast(m.name + ' 칠판 문제 +500P! 🖍️');
 }
@@ -1333,6 +1636,10 @@ function buildChalkboard(){
 
   ks.forEach(function(m){
     var done = chalkDone(m.id);
+    var ans = chalkAnswer(day, m.id);
+    var photo = chalkPhoto(day, m.id);
+    var box = h('div', { cls:'chalk-kid', attr:{ 'data-role':'chalk-kid', 'data-member':m.id } });
+
     var row = h('div', { cls:'chalk-row' });
     var who = h('span', { cls:'chalk-who' });
     who.appendChild(h('span', { cls:'em', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
@@ -1351,11 +1658,47 @@ function buildChalkboard(){
       b.appendChild(txt('풀었어요'));
     }
     b.addEventListener('click', function(){
-      if (done) chalkUndoSheet(m);
-      else completeChalk(m.id);
+      if (done) { if (Date.now() - chalkJustDone < 1400) return; chalkUndoSheet(m); return; }
+      var inp = chalkAnswerInput(m.id);
+      var typed = String(inp ? inp.value : '').trim().slice(0, 40);
+      if (typed !== chalkAnswer(day, m.id)) {
+        chalkSave(day, { mid:m.id, answer:typed }, function(){ render(); });
+      }
+      completeChalk(m.id);
     });
     row.appendChild(b);
-    board.appendChild(row);
+    box.appendChild(row);
+
+    var tools = h('div', { cls:'chalk-tools' });
+    var ansIn = h('input', {
+      cls:'chalk-ans',
+      attr:{
+        type:'text', maxlength:'40', autocomplete:'off',
+        placeholder:'내가 푼 답 적기…', 'data-role':'chalk-answer', 'data-member':m.id,
+        'aria-label':m.name + ' 내가 푼 답'
+      }
+    });
+    ansIn.value = ans;
+    ansIn.addEventListener('change', function(){ saveChalkAnswer(m.id, ansIn.value); });
+    tools.appendChild(ansIn);
+    var fileIn = h('input', { cls:'chalk-file', attr:{ type:'file', accept:'image/*', capture:'environment', 'aria-label':m.name + ' 칠판 문제 사진 찍기' } });
+    fileIn.addEventListener('change', function(){ pickChalkPhoto(fileIn.files && fileIn.files[0], m.id, cam); });
+    tools.appendChild(fileIn);
+    var cam = h('button', { cls:'chalk-cam', attr:{ type:'button', 'data-role':'chalk-camera', 'data-member':m.id, 'aria-label':m.name + ' 칠판 문제 사진 찍기 또는 올리기' } });
+    cam.appendChild(txt(photo ? '📷 바꾸기' : '📷 사진'));
+    cam.addEventListener('click', function(){ fileIn.click(); });
+    tools.appendChild(cam);
+    if (photo) {
+      var th = h('button', { cls:'chalk-thumb', attr:{ type:'button', 'data-role':'chalk-thumb', 'data-member':m.id, 'aria-label':m.name + ' 칠판 문제 사진 크게 보기' } });
+      var thIm = h('img', { attr:{ alt:'' } });
+      thIm.src = photo;
+      th.appendChild(thIm);
+      th.addEventListener('click', function(){ openChalkPhoto(day, m.id); });
+      tools.appendChild(th);
+    }
+    box.appendChild(tools);
+    box.appendChild(h('div', { cls:'chalk-hint', attr:{ 'data-role':'chalk-hint', 'data-member':m.id, 'data-on':'0' } }));
+    board.appendChild(box);
   });
 
   board.appendChild(h('div', { cls:'chalk-foot', text:doneN + '/' + ks.length + ' 완료 · 자정이 지나면 다시 +500P' }));
@@ -1633,16 +1976,34 @@ function buildLog(){
 
 function logRow(l){
   var m = byId(l.member);
-  var row = h('div', { cls:'lrow', attr:{ 'data-role':'log', 'data-log':l.id } });
+  var isChalk = l.kind === 'earn' && String(l.ref || '').indexOf('chalk-') === 0;
+  var day = isChalk ? logDay(l.at) : '';
+  var ans = isChalk ? chalkAnswer(day, l.member) : '';
+  var photo = isChalk ? chalkPhoto(day, l.member) : '';
+  var row = h('div', { cls:'lrow' + (ans || photo ? ' rich' : ''), attr:{ 'data-role':'log', 'data-log':l.id } });
   row.appendChild(h('span', { cls:'av c' + (m ? (m.idx + 1) : 0), text:m ? m.emoji : '🙂', attr:{ 'aria-hidden':'true' } }));
   var bd = h('div', { cls:'bd' });
   bd.appendChild(h('div', { cls:'nm', text:l.label }));
-  var kindTxt = (l.kind === 'earn') ? (String(l.ref || '').indexOf('chalk-') === 0 ? '칠판 문제' : '미션 완료') : '보상 사용';
+  var kindTxt = (l.kind === 'earn') ? (isChalk ? '칠판 문제' : '미션 완료') : '보상 사용';
   bd.appendChild(h('div', {
     cls:'mt',
     text:(m ? m.name : '') + ' · ' + kindTxt + ' · ' + stampLabel(l.at)
   }));
+  if (ans) {
+    var ar = h('div', { cls:'ans' });
+    ar.appendChild(h('b', { text:'내 답' }));
+    ar.appendChild(txt(ans));
+    bd.appendChild(ar);
+  }
   row.appendChild(bd);
+  if (photo) {
+    var th = h('button', { cls:'th', attr:{ type:'button', 'data-role':'log-photo', 'data-day':day, 'data-member':l.member, 'aria-label':(m ? m.name : '') + ' 칠판 문제 사진 크게 보기' } });
+    var im = h('img', { attr:{ alt:'칠판 문제 사진' } });
+    im.src = photo;
+    th.appendChild(im);
+    th.addEventListener('click', function(){ openChalkPhoto(day, l.member); });
+    row.appendChild(th);
+  }
   var dl = h('div', { cls:'dl ' + (l.kind === 'earn' ? 'plus' : 'minus'), text:(l.kind === 'earn' ? '+' : '-') + fmtNum(l.amount) + 'P' });
   row.appendChild(dl);
   return row;
@@ -2397,18 +2758,23 @@ function startApp(){
   var badge = document.createElement('div');
   badge.id = 'syncbadge';
   badge.className = 'syncbadge';
-  badge.textContent = '서버 연결 끊김 · 다시 연결 중';
+  badge.textContent = everSynced ? '서버 연결 끊김 · 다시 연결 중' : '오프라인 · 이 기기에 저장 중';
   badge.setAttribute('data-on', syncOff ? '1' : '0');
   document.body.appendChild(badge);
   startSync();
 }
 function boot(tries){
+  mirrorLoad();
+  var hasLocal = lsKeys('fp_').length > 0;
+  if (hasLocal) { setSync(false); startApp(); }   /* 저장해 둔 값이 있으면 먼저 화면부터 */
   fetchStore().then(function(data){
     mergeServer(data);
     setSync(true);
-    startApp();
+    if (!appStarted) startApp();
+    else if (sig() !== lastSig) render();
   }).catch(function(){
     setSync(false);
+    if (appStarted) return;
     if (tries < 5) { setTimeout(function(){ boot(tries + 1); }, 1200); return; }
     startApp();   /* 서버가 늦어도 화면은 뜨게 */
   });
