@@ -528,8 +528,8 @@ var WEEK = ['일','월','화','수','목','금','토'];
 var FAMILY = [
   { id:'m1', name:'아빠', emoji:'👨🏻‍💻' },
   { id:'m2', name:'엄마', emoji:'👩🏻‍🎨' },
-  { id:'m3', name:'첫째', emoji:'🧒🏻' },
-  { id:'m4', name:'둘째', emoji:'🐣' }
+  { id:'m3', name:'핸썸보이 준모', emoji:'🧒🏻' },
+  { id:'m4', name:'귀요미 예은', emoji:'🐣' }
 ];
 /* 점수·보상·비교는 아이들(첫째 m3 · 둘째 m4)만 */
 var KID_IDS = ['m3', 'm4'];
@@ -692,13 +692,8 @@ function seedIfNeeded(){
     k = KEY.m + FAMILY[i].id;
     if (lsGet(k) === null) putItem(KEY.m, { id:FAMILY[i].id, name:FAMILY[i].name, emoji:FAMILY[i].emoji, createdAt:now });
   }
-  var tasks = [
-    { id:'t1', title:'자기 방 정리하기', assignee:'m3', points:30 },
-    { id:'t2', title:'책 1권 읽기', assignee:'all', points:50 },
-    { id:'t3', title:'저녁 설거지 돕기', assignee:'all', points:50 },
-    { id:'t4', title:'스스로 양치·세수', assignee:'m4', points:20 },
-    { id:'t5', title:'내일 준비물 챙기기', assignee:'m3', points:20 }
-  ];
+  /* 2026-12-12 사용자 요청: 기본 할 일 샘플 없이 빈 목록으로 시작 (필요하면 ＋로 직접 추가) */
+  var tasks = [];
   for (i = 0; i < tasks.length; i++) {
     k = KEY.t + tasks[i].id;
     if (lsGet(k) === null) putItem(KEY.t, {
