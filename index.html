@@ -1985,7 +1985,9 @@ function logRow(l){
   row.appendChild(h('span', { cls:'av c' + (m ? (m.idx + 1) : 0), text:m ? m.emoji : '🙂', attr:{ 'aria-hidden':'true' } }));
   var bd = h('div', { cls:'bd' });
   bd.appendChild(h('div', { cls:'nm', text:l.label }));
-  var kindTxt = (l.kind === 'earn') ? (isChalk ? '칠판 문제' : '미션 완료') : '보상 사용';
+  var kindTxt = (l.kind === 'earn')
+    ? (isChalk ? '칠판 문제' : (String(l.ref || '').indexOf('gift-') === 0 ? '선물 지급' : '미션 완료'))
+    : '보상 사용';
   bd.appendChild(h('div', {
     cls:'mt',
     text:(m ? m.name : '') + ' · ' + kindTxt + ' · ' + stampLabel(l.at)
