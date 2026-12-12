@@ -10,5 +10,16 @@
 </head>
 <body>
   <iframe id="f" src="./index.html" title="우리 가족 미션 보드" scrolling="no"></iframe>
+  <script>
+    /* 캡처용: 화면을 잘라 이어 붙일 때 위에 달라붙는 탭 막대가 겹쳐 보이지 않게 고정을 풀어 둔다 */
+    var f = document.getElementById('f');
+    f.addEventListener('load', function(){
+      try {
+        var d = f.contentDocument, s = d.createElement('style');
+        s.textContent = '.tabs{position:static !important}';
+        d.head.appendChild(s);
+      } catch (e) {}
+    });
+  </script>
 </body>
 </html>
