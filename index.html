@@ -1233,8 +1233,8 @@ function taskCard(t){
 }
 
 /* ═════════════════════════════════════════════════
-   4-1. 오늘의 칠판 문제 (+1P)
-   · 집 칠판에 쓴 문제를 아이가 풀면 하루 1번 +1P
+   4-1. 오늘의 칠판 문제 (+500P)
+   · 집 칠판에 쓴 문제를 아이가 풀면 하루 1번 +500P
    · 완료는 기록(fp_log_)의 ref 'chalk-<날짜>-<아이>' 로 판별 → 자정이 지나면 다시 가능
    · 문제 메모는 날짜별 키(fp_ch_<날짜>)에 저장 (없어도 아이는 그냥 체크 가능)
    ═════════════════════════════════════════════════ */
@@ -1267,17 +1267,17 @@ function completeChalk(mid){
   var day = isoToday();
   if (chalkLogOf(mid, day)) { render(); toast('오늘은 이미 풀었어요 · 내일 다시 나와요'); return; }
   putItem(KEY.log, {
-    id: uid('l'), kind:'earn', member:mid, amount:1,
+    id: uid('l'), kind:'earn', member:mid, amount:500,
     label:'오늘의 칠판 문제', at: new Date().toISOString(), ref: chalkRef(day, mid)
   });
   render();
-  toast(m.name + ' 칠판 문제 +1P! 🖍️');
+  toast(m.name + ' 칠판 문제 +500P! 🖍️');
 }
 function undoChalk(mid){
   var l = chalkLogOf(mid, isoToday());
   if (l) delItem(KEY.log, l.id);
   render();
-  toast('칠판 문제 완료를 되돌렸어요 · 1P 원복');
+  toast('칠판 문제 완료를 되돌렸어요 · 500P 원복');
 }
 function chalkNoteSheet(day){
   var d = parseYMD(day) || new Date();
@@ -1287,7 +1287,7 @@ function chalkNoteSheet(day){
     var memoIn = h('textarea', { cls:'in', attr:{ maxlength:'120', placeholder:'예) 오늘의 문제 · 8 + 7 = ?', 'data-field':'chalk-memo' } });
     memoIn.value = chalkNote(day);
     box.appendChild(field('문제 (비워도 돼요)', [memoIn]));
-    box.appendChild(h('div', { cls:'h-sub', text:'적어 두지 않아도 아이들은 칠판을 보고 +1P를 받을 수 있어요' }));
+    box.appendChild(h('div', { cls:'h-sub', text:'적어 두지 않아도 아이들은 칠판을 보고 +500P를 받을 수 있어요' }));
     var acts = h('div', { cls:'actions' });
     var cancel = h('button', { cls:'btn ghost', attr:{ type:'button', 'data-role':'cancel' }, text:'취소' });
     cancel.addEventListener('click', function(){ closeSheet(); });
@@ -1304,7 +1304,7 @@ function chalkNoteSheet(day){
   });
 }
 function chalkUndoSheet(m){
-  confirmSheet('오늘 칠판 문제를 되돌릴까요?', m.name + ' · +1P를 원복해요', function(){ undoChalk(m.id); }, '되돌리기');
+  confirmSheet('오늘 칠판 문제를 되돌릴까요?', m.name + ' · +500P를 원복해요', function(){ undoChalk(m.id); }, '되돌리기');
 }
 function buildChalkboard(){
   var day = isoToday();
@@ -1315,7 +1315,7 @@ function buildChalkboard(){
 
   var card = h('section', {
     cls:'chalk',
-    attr:{ 'data-role':'chalkboard', 'aria-label':(d.getMonth() + 1) + '월 ' + d.getDate() + '일 오늘의 칠판 문제 · 하루 +1P' }
+    attr:{ 'data-role':'chalkboard', 'aria-label':(d.getMonth() + 1) + '월 ' + d.getDate() + '일 오늘의 칠판 문제 · 하루 +500P' }
   });
   var board = h('div', { cls:'chalk-in' });
 
@@ -1325,7 +1325,7 @@ function buildChalkboard(){
   ct.appendChild(h('span', { cls:'chalk-date', text:(d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')' }));
   ct.appendChild(h('span', { cls:'chalk-ttl', text:'오늘의 칠판 문제' }));
   head.appendChild(ct);
-  head.appendChild(h('span', { cls:'chalk-badge', text:'+1P' }));
+  head.appendChild(h('span', { cls:'chalk-badge', text:'+500P' }));
   var pen = h('button', { cls:'chalk-pen', attr:{ type:'button', 'data-role':'chalk-write', 'aria-label':'오늘의 칠판 문제 적어 두기' }, text:'✎' });
   pen.addEventListener('click', function(){ chalkNoteSheet(day); });
   head.appendChild(pen);
@@ -1347,14 +1347,14 @@ function buildChalkboard(){
       cls:'chalk-btn' + (done ? ' done' : ''),
       attr:{
         type:'button', 'data-role':'chalk-done', 'data-member':m.id,
-        'aria-label':m.name + (done ? ' · 오늘의 칠판 문제 완료됨' : ' · 오늘의 칠판 문제 풀었어요 (+1P)')
+        'aria-label':m.name + (done ? ' · 오늘의 칠판 문제 완료됨' : ' · 오늘의 칠판 문제 풀었어요 (+500P)')
       }
     });
     if (done) {
       b.appendChild(txt('오늘 완료됨 ✓'));
     } else {
       b.appendChild(txt('풀었어요'));
-      b.appendChild(h('span', { cls:'p', text:'+1P' }));
+      b.appendChild(h('span', { cls:'p', text:'+500P' }));
     }
     b.addEventListener('click', function(){
       if (done) chalkUndoSheet(m);
@@ -1364,7 +1364,7 @@ function buildChalkboard(){
     board.appendChild(row);
   });
 
-  board.appendChild(h('div', { cls:'chalk-foot', text:doneN + '/' + ks.length + ' 완료 · 자정이 지나면 다시 +1P' }));
+  board.appendChild(h('div', { cls:'chalk-foot', text:doneN + '/' + ks.length + ' 완료 · 자정이 지나면 다시 +500P' }));
   card.appendChild(board);
   return card;
 }
