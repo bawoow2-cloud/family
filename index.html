@@ -189,15 +189,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;background:var(--c);opacity:.9}
 .task.done{background:var(--panel2)}
 .task.done .ttl{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--line)}
-.tick{
-  flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  border:2px dashed var(--line);background:var(--panel2);color:var(--ink3);font-size:16px;font-weight:800;
-  transition:transform .12s ease
-}
-.tick span{opacity:.38}
-.task.done .tick span{opacity:1}
-.tick:active{transform:scale(.9)}
-.task.done .tick{border:2px solid var(--c);background:var(--c);color:#fff;animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
 .tbody{flex:1 1 auto;min-width:0}
 .ttl{font-size:14px;font-weight:700;line-height:1.35;word-break:break-word}
@@ -207,6 +198,54 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tdone{margin-top:4px;font-size:10.5px;color:var(--ink3)}
 .dots{flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);font-size:16px;line-height:1}
 .dots:active{background:var(--panel2)}
+.tline{display:flex;align-items:flex-start;gap:4px;min-width:0}
+.tline .ttl{flex:1 1 auto;min-width:0}
+.tline .dots{margin:-4px -4px 0 0;width:28px;height:28px;border-radius:9px}
+.tstat{padding:1.5px 7px;border-radius:999px;background:var(--t);color:var(--c);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;white-space:nowrap}
+
+/* ── 할 일 카드 · 아이별 답·사진 ───────── */
+.tkids{margin-top:1px}
+.tkid{
+  margin-top:6px;padding:6px 7px 7px;border-radius:12px;min-width:0;
+  background:var(--panel2);border:1px solid var(--line2)
+}
+.tk-top{display:flex;align-items:center;gap:6px;min-width:0}
+.tk-who{
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:800;color:var(--c);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.tk-who .em{flex:0 0 auto;font-size:13px;line-height:1}
+.tk-done{
+  flex:0 0 auto;height:24px;padding:0 9px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;
+  border:1.4px dashed var(--c);background:var(--panel);color:var(--c);
+  font-size:11px;font-weight:800;line-height:1;white-space:nowrap;transition:transform .1s ease
+}
+.tk-done:active{transform:scale(.95)}
+.tk-done.done{border-style:solid;background:var(--c);color:#fff;animation:pop .3s ease-out}
+.tk-tools{display:flex;align-items:center;gap:5px;margin-top:5px;min-width:0}
+.tk-ans{
+  flex:1 1 auto;min-width:0;height:30px;border-radius:8px;padding:0 9px;
+  border:1.3px dashed var(--line);background:var(--panel);color:var(--ink);
+  font:inherit;font-size:13px;line-height:1.2;-webkit-appearance:none;appearance:none
+}
+.tk-ans::placeholder{color:var(--ink3);font-size:12px}
+.tk-ans:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--goldSoft)}
+.tk-cam{
+  flex:0 0 auto;height:30px;padding:0 7px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  border:1.3px solid var(--line);background:var(--panel);color:var(--ink2);
+  font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap
+}
+.tk-cam:active{transform:scale(.95)}
+.tk-cam[disabled]{opacity:.6}
+.tk-thumb{
+  flex:0 0 auto;width:30px;height:30px;border-radius:8px;overflow:hidden;padding:0;line-height:0;
+  border:1.3px solid var(--c);background:var(--panel2)
+}
+.tk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0;left:0;bottom:0}
+.tk-hint{display:none;margin:4px 1px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;color:var(--earn)}
+.tk-hint[data-on="1"]{display:block}
 
 /* ── 보상 상점 ───────────────────────── */
 .bal{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:4px}
@@ -579,7 +618,7 @@ textarea.in{height:auto;min-height:62px;padding:10px 13px;resize:vertical;line-h
 /* ═════════════════════════════════════════════════
    0. 상수 · 상태
    ═════════════════════════════════════════════════ */
-var KEY = { m:'fp_m_', t:'fp_t_', r:'fp_r_', e:'fp_e_', log:'fp_log_', ch:'fp_ch_', seed:'fp_seed_v1' };
+var KEY = { m:'fp_m_', t:'fp_t_', r:'fp_r_', e:'fp_e_', log:'fp_log_', ch:'fp_ch_', ta:'fp_ta_', seed:'fp_seed_v1' };
 var WEEK = ['일','월','화','수','목','금','토'];
 var FAMILY = [
   { id:'m1', name:'아빠', emoji:'👨🏻‍💻' },
@@ -728,7 +767,8 @@ var pollTick = 0;
 /* 답을 적는 중에는 화면을 다시 그리지 않는다(입력 중인 글자가 날아가지 않게) */
 function typingChalk(){
   var a = document.activeElement;
-  return !!(a && a.className && String(a.className).indexOf('chalk-ans') !== -1);
+  var c = a ? String(a.className || '') : '';
+  return /(^|\s)(chalk|tk)-ans(\s|$)/.test(c);
 }
 function poll(){
   if (pollBusy || ui.sheet) return;
@@ -827,15 +867,33 @@ function load(){
   for (j = 0; j < raw.length; j++) {
     t = raw[j];
     if (typeof t.title !== 'string' || !t.title.trim()) continue;
+    var subs = {};
+    if (t.subs && typeof t.subs === 'object') {
+      for (var sk in t.subs) {
+        if (!hasOwn(t.subs, sk) || !isKid(sk)) continue;
+        var so = t.subs[sk];
+        if (so && typeof so === 'object' && so.at) {
+          subs[sk] = { at:String(so.at), log: so.log ? String(so.log) : '', day: isYMD(so.day) ? String(so.day) : logDay(String(so.at)) };
+        }
+      }
+    }
+    /* 2026-12-12 이전: 완료자 1명만 저장했던 값을 아이별 완료로 옮긴다 */
+    if (!Object.keys(subs).length && t.done && t.doneBy && isKid(String(t.doneBy))) {
+      subs[String(t.doneBy)] = {
+        at: t.doneAt ? String(t.doneAt) : '', log: t.doneLog ? String(t.doneLog) : '',
+        day: t.doneAt ? logDay(String(t.doneAt)) : ''
+      };
+    }
     out.push({
       id: String(t.id),
       title: t.title,
       assignee: (t.assignee === 'all' || byId(t.assignee)) ? t.assignee : 'all',
       points: clampInt(t.points, 1, 9999, 10),
-      done: !!t.done,
+      done: Object.keys(subs).length ? allKidsDoneFor(t.assignee, subs) : !!t.done,
       doneBy: t.doneBy ? String(t.doneBy) : null,
       doneAt: t.doneAt ? String(t.doneAt) : null,
       doneLog: t.doneLog ? String(t.doneLog) : null,
+      subs: subs,
       createdAt: t.createdAt ? String(t.createdAt) : ''
     });
   }
@@ -887,7 +945,8 @@ function load(){
       amount: clampInt(t.amount, 0, 999999, 0),
       label: typeof t.label === 'string' ? t.label : '',
       at: t.at ? String(t.at) : '',
-      ref: t.ref ? String(t.ref) : ''
+      ref: t.ref ? String(t.ref) : '',
+      answerDay: isYMD(t.answerDay) ? String(t.answerDay) : ''
     });
   }
   S.logs = out;
@@ -1291,33 +1350,260 @@ function taskCard(t){
     cls: 'task ' + (who ? 'c' + (who.idx + 1) : 'c0') + (t.done ? ' done' : ''),
     attr: { 'data-role':'task', 'data-task':t.id }
   });
-  var tick = h('button', {
-    cls:'tick',
-    attr: { type:'button', 'data-role':'tick', 'aria-label': t.done ? (t.title + ' 완료 취소') : (t.title + ' 완료') }
-  });
-  tick.appendChild(h('span', { text:'✓', attr:{ 'aria-hidden':'true' } }));
-  tick.addEventListener('click', function(){
-    if (t.done) undoTask(t);
-    else completeFlow(t);
-  });
-  card.appendChild(tick);
-
   var body = h('div', { cls:'tbody' });
-  body.appendChild(h('div', { cls:'ttl', text:t.title }));
+
+  var line = h('div', { cls:'tline' });
+  line.appendChild(h('div', { cls:'ttl', text:t.title }));
+  var menu = h('button', { cls:'dots', attr:{ type:'button', 'data-role':'task-menu', 'aria-label':'할 일 더보기' }, text:'⋯' });
+  menu.addEventListener('click', function(){ taskActionSheet(t); });
+  line.appendChild(menu);
+  body.appendChild(line);
+
   var meta = h('div', { cls:'tmeta' });
   meta.appendChild(h('span', {
     cls:'whochip' + (who ? ' c' + (who.idx + 1) : ' c0'),
     text: who ? (who.emoji + ' ' + who.name) : '누구나'
   }));
   meta.appendChild(h('span', { cls:'pts', text:'+' + fmtNum(t.points) + 'P' }));
+  var dn = taskDoneCount(t), total = taskKidsFor(t.assignee).length;
+  if (dn > 0) meta.appendChild(h('span', { cls:'tstat', text: t.done ? '완료 ✓' : dn + '/' + total + ' 완료' }));
   body.appendChild(meta);
-  if (t.done) body.appendChild(h('div', { cls:'tdone', text:doneLine(t) }));
-  card.appendChild(body);
 
-  var menu = h('button', { cls:'dots', attr:{ type:'button', 'data-role':'task-menu', 'aria-label':'할 일 더보기' }, text:'⋯' });
-  menu.addEventListener('click', function(){ taskActionSheet(t); });
-  card.appendChild(menu);
+  var kids = taskKidsFor(t.assignee);
+  if (kids.length) {
+    var wrap = h('div', { cls:'tkids' });
+    for (var i = 0; i < kids.length; i++) wrap.appendChild(taskKidBlock(t, kids[i]));
+    body.appendChild(wrap);
+  }
+  card.appendChild(body);
   return card;
+}
+
+/* ── 할 일 미션 · 아이별 답과 사진 ─────────────────
+   · 답·사진은 그날 한 키(fp_ta_<할일id>_<날짜>)에 모아 둔다
+   · 아이 폰이 서로 덮지 않게, 쓰기 전에 서버 값을 읽어 합쳐 쓴다
+   · 완료는 아이별 기록(fp_log_)으로 남고 ref = 할 일 id · answerDay = 답을 적은 날 ── */
+function taskRecKey(taskId, day){ return KEY.ta + taskId + '_' + day; }
+function taskRecAt(taskId, day){
+  var o = readObj(taskRecKey(taskId, day));
+  return (o && typeof o === 'object') ? o : {};
+}
+function taskAnswer(taskId, day, mid){
+  var o = taskRecAt(taskId, day);
+  var a = (o.answers && typeof o.answers === 'object') ? o.answers[mid] : '';
+  return (typeof a === 'string') ? a : '';
+}
+function taskPhoto(taskId, day, mid){
+  var o = taskRecAt(taskId, day);
+  var p = (o.photos && typeof o.photos === 'object') ? o.photos[mid] : '';
+  return (typeof p === 'string' && p.indexOf('data:image/') === 0) ? p : '';
+}
+function taskPhotoAt(taskId, day, mid){
+  var o = taskRecAt(taskId, day);
+  var a = (o.photoAt && typeof o.photoAt === 'object') ? o.photoAt[mid] : '';
+  return (typeof a === 'string') ? a : '';
+}
+/* 담당이 정해진 할 일은 그 아이만, '누구나'는 두 아이 모두 */
+function taskKidsFor(assignee){
+  if (assignee && assignee !== 'all' && isKid(assignee)) {
+    var m = byId(assignee);
+    if (m) return [m];
+  }
+  return kidMembers();
+}
+function taskSubOf(t, mid){
+  var s = (t.subs && typeof t.subs === 'object') ? t.subs[mid] : null;
+  return (s && typeof s === 'object' && (s.at || s.log)) ? s : null;
+}
+function allKidsDoneFor(assignee, subs){
+  var ks = taskKidsFor(assignee), i;
+  if (!ks.length) return false;
+  for (i = 0; i < ks.length; i++) if (!subs || !subs[ks[i].id]) return false;
+  return true;
+}
+function taskDoneCount(t){
+  var ks = taskKidsFor(t.assignee), n = 0;
+  for (var i = 0; i < ks.length; i++) if (taskSubOf(t, ks[i].id)) n++;
+  return n;
+}
+function taskSave(taskId, day, patch, done){
+  var key = taskRecKey(taskId, day);
+  fetch(dbUrl(key), { cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; })
+  .catch(function(){ return null; })
+  .then(function(remote){
+    var cur = null;
+    if (remote && typeof remote === 'object') cur = remote;
+    else if (typeof remote === 'string' && remote) { try { cur = JSON.parse(remote); } catch (e) {} }
+    if (!cur || typeof cur !== 'object') cur = readObj(key) || {};
+    var now = new Date().toISOString();
+    cur.id = taskId + '@' + day;
+    cur.taskId = taskId;
+    cur.date = day;
+    cur.createdAt = cur.createdAt || now;
+    if (patch.mid) {
+      if (patch.answer !== undefined) {
+        var a = String(patch.answer || '').trim().slice(0, 40);
+        if (a) {
+          cur.answers = (cur.answers && typeof cur.answers === 'object') ? cur.answers : {};
+          cur.answerAt = (cur.answerAt && typeof cur.answerAt === 'object') ? cur.answerAt : {};
+          cur.answers[patch.mid] = a;
+          cur.answerAt[patch.mid] = now;
+        } else {
+          if (cur.answers && typeof cur.answers === 'object') { delete cur.answers[patch.mid]; if (!Object.keys(cur.answers).length) delete cur.answers; }
+          if (cur.answerAt && typeof cur.answerAt === 'object') { delete cur.answerAt[patch.mid]; if (!Object.keys(cur.answerAt).length) delete cur.answerAt; }
+        }
+      }
+      if (patch.photo !== undefined) {
+        var p = (typeof patch.photo === 'string' && patch.photo.indexOf('data:image/') === 0) ? patch.photo : '';
+        if (p) {
+          cur.photos = (cur.photos && typeof cur.photos === 'object') ? cur.photos : {};
+          cur.photoAt = (cur.photoAt && typeof cur.photoAt === 'object') ? cur.photoAt : {};
+          cur.photos[patch.mid] = p;
+          cur.photoAt[patch.mid] = now;
+        } else {
+          if (cur.photos && typeof cur.photos === 'object') { delete cur.photos[patch.mid]; if (!Object.keys(cur.photos).length) delete cur.photos; }
+          if (cur.photoAt && typeof cur.photoAt === 'object') { delete cur.photoAt[patch.mid]; if (!Object.keys(cur.photoAt).length) delete cur.photoAt; }
+        }
+      }
+    }
+    var has = (cur.answers && Object.keys(cur.answers).length) || (cur.photos && Object.keys(cur.photos).length);
+    if (!has) { if (lsGet(key) !== null) lsDel(key); }
+    else { cur.updatedAt = now; lsSet(key, JSON.stringify(cur)); }
+    if (done) done();
+  });
+}
+function taskAnswerInput(taskId, mid){
+  var list = document.querySelectorAll('[data-role="task-answer"]');
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].getAttribute('data-task') === taskId && list[i].getAttribute('data-member') === mid) return list[i];
+  }
+  return null;
+}
+function taskHint(taskId, mid, text, keep){
+  var list = document.querySelectorAll('[data-role="task-hint"]');
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].getAttribute('data-task') !== taskId || list[i].getAttribute('data-member') !== mid) continue;
+    var n = list[i];
+    if (!text) { n.setAttribute('data-on', '0'); n.textContent = ''; return; }
+    n.setAttribute('data-on', '1');
+    n.textContent = text;
+    if (!keep) setTimeout(function(){ n.setAttribute('data-on', '0'); }, 1700);
+    return;
+  }
+}
+function saveTaskAnswer(taskId, mid, val){
+  var day = isoToday();
+  var next = String(val || '').trim().slice(0, 40);
+  if (next === taskAnswer(taskId, day, mid)) return;
+  taskHint(taskId, mid, '저장 중…', true);
+  taskSave(taskId, day, { mid:mid, answer:next }, function(){
+    taskHint(taskId, mid, next ? '답 저장됨 ✓' : '답을 지웠어요', false);
+  });
+}
+function taskKidBlock(t, m){
+  var day = isoToday();
+  var sub = taskSubOf(t, m.id);
+  var ans = taskAnswer(t.id, day, m.id);
+  var photo = taskPhoto(t.id, day, m.id);
+  var box = h('div', { cls:'tkid c' + (m.idx + 1), attr:{ 'data-role':'task-kid', 'data-task':t.id, 'data-member':m.id } });
+
+  var top = h('div', { cls:'tk-top' });
+  var who = h('span', { cls:'tk-who' });
+  who.appendChild(h('span', { cls:'em', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
+  who.appendChild(txt(m.name));
+  top.appendChild(who);
+  var b = h('button', {
+    cls: 'tk-done' + (sub ? ' done' : ''),
+    attr: {
+      type:'button', 'data-role':'task-done', 'data-task':t.id, 'data-member':m.id,
+      'aria-label': m.name + ' · ' + t.title + (sub ? ' 완료됨' : ' 완료 (+' + fmtNum(t.points) + 'P)')
+    }
+  });
+  b.appendChild(txt(sub ? '완료됨 ✓' : '완료'));
+  b.addEventListener('click', function(){
+    if (sub) taskUndoSheet(t, m);
+    else completeTask(t, m.id);
+  });
+  top.appendChild(b);
+  box.appendChild(top);
+
+  var tools = h('div', { cls:'tk-tools' });
+  var ansIn = h('input', {
+    cls:'tk-ans',
+    attr:{
+      type:'text', maxlength:'40', autocomplete:'off',
+      placeholder:'내가 푼 답 적기…', 'data-role':'task-answer', 'data-task':t.id, 'data-member':m.id,
+      'aria-label':m.name + ' ' + t.title + ' 내가 푼 답'
+    }
+  });
+  ansIn.value = ans;
+  ansIn.addEventListener('change', function(){ saveTaskAnswer(t.id, m.id, ansIn.value); });
+  tools.appendChild(ansIn);
+
+  var fileIn = h('input', { cls:'tk-file', attr:{ type:'file', accept:'image/*', capture:'environment', 'aria-label':m.name + ' ' + t.title + ' 사진 찍기' } });
+  fileIn.addEventListener('change', function(){
+    pickTaskPhoto(t.id, day, m.id, fileIn.files && fileIn.files[0], cam);
+  });
+  tools.appendChild(fileIn);
+
+  var cam = h('button', {
+    cls:'tk-cam',
+    attr:{ type:'button', 'data-role':'task-camera', 'data-task':t.id, 'data-member':m.id, 'aria-label':m.name + ' ' + t.title + ' 사진 찍기 또는 올리기' }
+  });
+  cam.appendChild(txt(photo ? '📷 바꾸기' : '📷 사진'));
+  cam.addEventListener('click', function(){ fileIn.click(); });
+  tools.appendChild(cam);
+
+  if (photo) {
+    var th = h('button', { cls:'tk-thumb', attr:{ type:'button', 'data-role':'task-thumb', 'data-task':t.id, 'data-member':m.id, 'aria-label':m.name + ' ' + t.title + ' 사진 크게 보기' } });
+    var thIm = h('img', { attr:{ alt:'' } });
+    thIm.src = photo;
+    th.appendChild(thIm);
+    th.addEventListener('click', function(){ openTaskPhoto(t.id, day, m.id); });
+    tools.appendChild(th);
+  }
+  box.appendChild(tools);
+  box.appendChild(h('div', { cls:'tk-hint', attr:{ 'data-role':'task-hint', 'data-task':t.id, 'data-member':m.id, 'data-on':'0' } }));
+  return box;
+}
+function pickTaskPhoto(taskId, day, mid, file, btn){
+  if (!file) return;
+  if (!/^image\//.test(String(file.type || ''))) { toast('사진 파일만 올릴 수 있어요'); return; }
+  if (file.size > 15 * 1024 * 1024) { toast('사진이 너무 커요 · 15MB 이하로 올려 주세요'); return; }
+  var m = byId(mid);
+  if (btn) { btn.setAttribute('disabled', 'disabled'); btn.textContent = '올리는 중…'; }
+  compressChalkPhoto(file, function(data){
+    if (!data) {
+      if (btn) { btn.removeAttribute('disabled'); btn.textContent = taskPhoto(taskId, day, mid) ? '📷 바꾸기' : '📷 사진'; }
+      toast('사진을 읽지 못했어요 · 다시 찍어 주세요');
+      return;
+    }
+    var patch = { mid:mid, photo:data };
+    if (day === isoToday()) {
+      var inp = taskAnswerInput(taskId, mid);
+      if (inp) {
+        var typed = String(inp.value || '').trim().slice(0, 40);
+        if (typed !== taskAnswer(taskId, day, mid)) patch.answer = typed;
+      }
+    }
+    taskSave(taskId, day, patch, function(){
+      render();
+      if (patch.answer !== undefined) {
+        var again = taskAnswerInput(taskId, mid);
+        if (again) again.value = patch.answer;
+      }
+      toast((m ? m.name + ' ' : '') + '사진을 올렸어요 📷');
+    });
+  });
+}
+
+function taskUndoSheet(t, m){
+  confirmSheet(
+    (m ? m.name + ' ' : '') + '완료를 되돌릴까요?',
+    t.title + ' · +' + fmtNum(t.points) + 'P를 원복해요',
+    function(){ closeSheet(); undoTask(t, m ? m.id : null); },
+    '되돌리기'
+  );
 }
 
 /* ═════════════════════════════════════════════════
@@ -1502,14 +1788,13 @@ function closeLightbox(){
   if (b && b.parentNode) b.parentNode.removeChild(b);
   if (!ui.sheet) document.body.classList.remove('sheet-open');
 }
-function openChalkPhoto(dateStr, mid){
-  var photo = chalkPhoto(dateStr, mid);
-  if (!photo) return;
+function openPhotoLightbox(o){
+  if (!o || !o.photo) return;
   closeLightbox();
-  var m = byId(mid);
-  var d = parseYMD(dateStr) || new Date();
-  var memo = chalkNote(dateStr), ans = chalkAnswer(dateStr, mid), at = chalkPhotoAt(dateStr, mid);
-  var wrap = h('div', { cls:'lb', attr:{ id:'chalk-lb', role:'dialog', 'aria-modal':'true', 'data-role':'chalk-photo' } });
+  var m = byId(o.mid);
+  var day = o.day || isoToday();
+  var d = parseYMD(day) || new Date();
+  var wrap = h('div', { cls:'lb', attr:{ id:'chalk-lb', role:'dialog', 'aria-modal':'true', 'data-role':(o.role || 'chalk-photo') } });
   var back = h('div', { cls:'lb-back', attr:{ 'aria-hidden':'true' } });
   back.addEventListener('click', closeLightbox);
   wrap.appendChild(back);
@@ -1521,43 +1806,76 @@ function openChalkPhoto(dateStr, mid){
   x.addEventListener('click', closeLightbox);
   hd.appendChild(x);
   card.appendChild(hd);
-  var im = h('img', { cls:'lb-img', attr:{ alt:'칠판 문제 사진' } });
-  im.src = photo;
+  var im = h('img', { cls:'lb-img', attr:{ alt:o.alt || '사진' } });
+  im.src = o.photo;
   card.appendChild(im);
-  if (memo) card.appendChild(h('p', { cls:'lb-memo', text:'🖍️ ' + memo }));
-  if (ans) {
+  if (o.note) card.appendChild(h('p', { cls:'lb-memo', text:(o.noteIcon || '') + o.note }));
+  if (o.answer) {
     var r = h('div', { cls:'lb-row' });
     r.appendChild(h('b', { text:'내가 쓴 답' }));
-    r.appendChild(h('span', { cls:'lb-ans', text:ans }));
+    r.appendChild(h('span', { cls:'lb-ans', text:o.answer }));
     card.appendChild(r);
   }
-  if (at) card.appendChild(h('div', { cls:'lb-row', text:'📷 ' + stampLabel(at) + ' 촬영' }));
-  if (dateStr === isoToday()) {
+  if (o.at) card.appendChild(h('div', { cls:'lb-row', text:'📷 ' + stampLabel(o.at) + ' 촬영' }));
+  if (day === isoToday() && (o.onRetake || o.onDelete)) {
     var fileIn = h('input', { cls:'chalk-file', attr:{ type:'file', accept:'image/*', capture:'environment' } });
     fileIn.addEventListener('change', function(){
       var f = fileIn.files && fileIn.files[0];
       closeLightbox();
-      pickChalkPhoto(f, mid, null);
+      if (o.onRetake) o.onRetake(f);
     });
     card.appendChild(fileIn);
     var acts = h('div', { cls:'lb-acts' });
-    var again = h('button', { cls:'chalk-cam', attr:{ type:'button', 'data-role':'chalk-photo-retake' }, text:'📷 다시 찍기' });
-    again.addEventListener('click', function(){ fileIn.click(); });
-    acts.appendChild(again);
-    var del = h('button', { cls:'chalk-cam del', attr:{ type:'button', 'data-role':'chalk-photo-delete' }, text:'사진 지우기' });
-    del.addEventListener('click', function(){
-      closeLightbox();
-      confirmSheet('사진을 지울까요?', (m ? m.name + ' · ' : '') + '칠판 문제 사진을 지워요', function(){
-        closeSheet();
-        chalkSave(dateStr, { mid:mid, photo:'' }, function(){ render(); toast('사진을 지웠어요'); });
-      }, '사진 지우기');
-    });
-    acts.appendChild(del);
+    if (o.onRetake) {
+      var again = h('button', { cls:'chalk-cam', attr:{ type:'button', 'data-role':'chalk-photo-retake' }, text:'📷 다시 찍기' });
+      again.addEventListener('click', function(){ fileIn.click(); });
+      acts.appendChild(again);
+    }
+    if (o.onDelete) {
+      var del = h('button', { cls:'chalk-cam del', attr:{ type:'button', 'data-role':'chalk-photo-delete' }, text:(o.deleteLabel || '사진 지우기') });
+      del.addEventListener('click', function(){
+        closeLightbox();
+        confirmSheet(o.deleteTitle || '사진을 지울까요?', o.deleteSub || '', function(){
+          closeSheet();
+          o.onDelete();
+        }, o.deleteLabel || '사진 지우기');
+      });
+      acts.appendChild(del);
+    }
     card.appendChild(acts);
   }
   wrap.appendChild(card);
   document.body.appendChild(wrap);
   document.body.classList.add('sheet-open');
+}
+function openChalkPhoto(dateStr, mid){
+  var m = byId(mid);
+  openPhotoLightbox({
+    photo: chalkPhoto(dateStr, mid), day: dateStr, mid: mid, role:'chalk-photo', alt:'칠판 문제 사진',
+    note: chalkNote(dateStr), noteIcon:'🖍️ ',
+    answer: chalkAnswer(dateStr, mid), at: chalkPhotoAt(dateStr, mid),
+    onRetake: function(f){ pickChalkPhoto(f, mid, null); },
+    onDelete: function(){ chalkSave(dateStr, { mid:mid, photo:'' }, function(){ render(); toast('사진을 지웠어요'); }); },
+    deleteSub: (m ? m.name + ' · ' : '') + '칠판 문제 사진을 지워요'
+  });
+}
+function openTaskPhoto(taskId, day, mid){
+  var t = null, i;
+  for (i = 0; i < S.tasks.length; i++) if (S.tasks[i].id === taskId) { t = S.tasks[i]; break; }
+  if (!t) {
+    var o = readObj(KEY.t + taskId);
+    if (o && typeof o.title === 'string') t = { id:taskId, title:o.title };
+  }
+  var m = byId(mid);
+  var title = t ? t.title : '할 일';
+  openPhotoLightbox({
+    photo: taskPhoto(taskId, day, mid), day: day, mid: mid, role:'task-photo', alt:title + ' 사진',
+    note: title, noteIcon:'🧲 ',
+    answer: taskAnswer(taskId, day, mid), at: taskPhotoAt(taskId, day, mid),
+    onRetake: function(f){ pickTaskPhoto(taskId, day, mid, f, null); },
+    onDelete: function(){ taskSave(taskId, day, { mid:mid, photo:'' }, function(){ render(); toast('사진을 지웠어요'); }); },
+    deleteSub: (m ? m.name + ' · ' : '') + title + ' 사진을 지워요'
+  });
 }
 function completeChalk(mid){
   var m = byId(mid);
@@ -1977,16 +2295,19 @@ function buildLog(){
 
 function logRow(l){
   var m = byId(l.member);
-  var isChalk = l.kind === 'earn' && String(l.ref || '').indexOf('chalk-') === 0;
-  var day = isChalk ? logDay(l.at) : '';
-  var ans = isChalk ? chalkAnswer(day, l.member) : '';
-  var photo = isChalk ? chalkPhoto(day, l.member) : '';
+  var ref = String(l.ref || '');
+  var isChalk = l.kind === 'earn' && ref.indexOf('chalk-') === 0;
+  var isGift = l.kind === 'earn' && ref.indexOf('gift-') === 0;
+  var isMission = l.kind === 'earn' && !isChalk && !isGift && !!ref;
+  var day = isChalk ? logDay(l.at) : (isMission ? (l.answerDay || logDay(l.at)) : '');
+  var ans = isChalk ? chalkAnswer(day, l.member) : (isMission ? taskAnswer(ref, day, l.member) : '');
+  var photo = isChalk ? chalkPhoto(day, l.member) : (isMission ? taskPhoto(ref, day, l.member) : '');
   var row = h('div', { cls:'lrow' + (ans || photo ? ' rich' : ''), attr:{ 'data-role':'log', 'data-log':l.id } });
   row.appendChild(h('span', { cls:'av c' + (m ? (m.idx + 1) : 0), text:m ? m.emoji : '🙂', attr:{ 'aria-hidden':'true' } }));
   var bd = h('div', { cls:'bd' });
   bd.appendChild(h('div', { cls:'nm', text:l.label }));
   var kindTxt = (l.kind === 'earn')
-    ? (isChalk ? '칠판 문제' : (String(l.ref || '').indexOf('gift-') === 0 ? '선물 지급' : '미션 완료'))
+    ? (isChalk ? '칠판 문제' : (isGift ? '선물 지급' : '미션 완료'))
     : '보상 사용';
   bd.appendChild(h('div', {
     cls:'mt',
@@ -2000,11 +2321,14 @@ function logRow(l){
   }
   row.appendChild(bd);
   if (photo) {
-    var th = h('button', { cls:'th', attr:{ type:'button', 'data-role':'log-photo', 'data-day':day, 'data-member':l.member, 'aria-label':(m ? m.name : '') + ' 칠판 문제 사진 크게 보기' } });
-    var im = h('img', { attr:{ alt:'칠판 문제 사진' } });
+    var th = h('button', { cls:'th', attr:{ type:'button', 'data-role':'log-photo', 'data-day':day, 'data-member':l.member, 'aria-label':(m ? m.name : '') + (isMission ? ' 미션 사진' : ' 칠판 문제 사진') + ' 크게 보기' } });
+    var im = h('img', { attr:{ alt:isMission ? '미션 사진' : '칠판 문제 사진' } });
     im.src = photo;
     th.appendChild(im);
-    th.addEventListener('click', function(){ openChalkPhoto(day, l.member); });
+    th.addEventListener('click', function(){
+      if (isMission) openTaskPhoto(ref, day, l.member);
+      else openChalkPhoto(day, l.member);
+    });
     row.appendChild(th);
   }
   var dl = h('div', { cls:'dl ' + (l.kind === 'earn' ? 'plus' : 'minus'), text:(l.kind === 'earn' ? '+' : '-') + fmtNum(l.amount) + 'P' });
@@ -2267,10 +2591,12 @@ function confirmSheet(title, sub, onYes, yesLabel, danger){
    ═════════════════════════════════════════════════ */
 function completeFlow(t){
   if (t.assignee !== 'all' && isKid(t.assignee)) { completeTask(t, t.assignee); return; }
+  var left = kidMembers().filter(function(m){ return !taskSubOf(t, m.id); });
+  if (!left.length) { render(); toast('이미 모두 완료했어요'); return; }
   openSheet(function(box){
     box.appendChild(h('h3', { text:'누가 했어요?' }));
     box.appendChild(h('p', { cls:'sub', text:t.title + ' · +' + fmtNum(t.points) + 'P' }));
-    kidMembers().forEach(function(m){
+    left.forEach(function(m){
       var b = h('button', { cls:'pickrow c' + (m.idx + 1), attr:{ type:'button', 'data-role':'pick-member', 'data-member':m.id } });
       b.appendChild(h('span', { cls:'e', text:m.emoji, attr:{ 'aria-hidden':'true' } }));
       b.appendChild(h('span', { cls:'nm', text:m.name }));
@@ -2283,38 +2609,82 @@ function completeFlow(t){
 function completeTask(t, mid){
   var m = byId(mid);
   if (!m || !isKid(mid)) return;
-  var cur = readObj(KEY.t + t.id);
-  if (cur && cur.done) { closeSheet(); render(); toast('이미 완료했어요'); return; }
+  var cur = readObj(KEY.t + t.id) || t;
+  var subs = (cur.subs && typeof cur.subs === 'object') ? cur.subs : {};
+  if (subs[mid]) { closeSheet(); render(); toast(m.name + '는 이미 완료했어요'); return; }
+  var ks = taskKidsFor(cur.assignee), okKid = false, i;
+  for (i = 0; i < ks.length; i++) if (ks[i].id === mid) okKid = true;
+  if (!okKid) { closeSheet(); render(); toast('이 할 일은 담당 아이만 완료할 수 있어요'); return; }
+  var day = isoToday();
   var log = {
-    id: uid('l'), kind:'earn', member:mid, amount:t.points, label:t.title,
-    at: new Date().toISOString(), ref:t.id
+    id: uid('l'), kind:'earn', member:mid, amount:clampInt(cur.points, 1, 9999, 10), label:cur.title,
+    at: new Date().toISOString(), ref:cur.id, answerDay: day
   };
   putItem(KEY.log, log);
-  t.done = true;
-  t.doneBy = mid;
-  t.doneAt = log.at;
-  t.doneLog = log.id;
-  putItem(KEY.t, t);
+  /* 방금 적은 답이 있으면 완료와 함께 그날 답으로 저장 */
+  var inp = taskAnswerInput(cur.id, mid);
+  var typed = String(inp ? inp.value : '').trim().slice(0, 40);
+  if (typed !== taskAnswer(cur.id, day, mid)) taskSave(cur.id, day, { mid:mid, answer:typed });
+  subs[mid] = { at: log.at, log: log.id, day: day };
+  var next = {
+    id: cur.id, title: cur.title, assignee: cur.assignee, points: log.amount,
+    createdAt: cur.createdAt || '', subs: subs
+  };
+  next.done = allKidsDoneFor(cur.assignee, subs);
+  next.doneBy = mid;
+  next.doneAt = log.at;
+  next.doneLog = log.id;
+  putItem(KEY.t, next);
   closeSheet();
   render();
-  toast(m.name + ' +' + fmtNum(t.points) + 'P! 🎉');
-}
-function undoTask(t){
-  if (t.doneLog) delItem(KEY.log, t.doneLog);
-  for (var i = 0; i < S.logs.length; i++) {
-    var l = S.logs[i];
-    if (l.kind === 'earn' && l.ref === t.id) delItem(KEY.log, l.id);
+  if (typed) {
+    var again = taskAnswerInput(cur.id, mid);
+    if (again) again.value = typed;
   }
-  t.done = false;
-  t.doneBy = null;
-  t.doneAt = null;
-  t.doneLog = null;
-  putItem(KEY.t, t);
+  toast(m.name + ' +' + fmtNum(log.amount) + 'P! 🎉');
+}
+function undoTask(t, mid){
+  var cur = readObj(KEY.t + t.id) || t;
+  var subs = (cur.subs && typeof cur.subs === 'object') ? cur.subs : {};
+  var targets = mid ? [mid] : Object.keys(subs);
+  var i, j;
+  if (!targets.length && cur.doneBy) targets = [String(cur.doneBy)];   /* 예전(한 명 완료) 값 */
+  for (i = 0; i < targets.length; i++) {
+    var s = subs[targets[i]];
+    if (s && s.log) delItem(KEY.log, s.log);
+    else {
+      for (j = 0; j < S.logs.length; j++) {
+        var l = S.logs[j];
+        if (l.kind === 'earn' && l.ref === cur.id && l.member === targets[i]) delItem(KEY.log, l.id);
+      }
+    }
+    delete subs[targets[i]];
+  }
+  if (cur.doneLog) delItem(KEY.log, cur.doneLog);
+  var rest = Object.keys(subs);
+  var next = {
+    id: cur.id, title: cur.title, assignee: cur.assignee, points: cur.points,
+    createdAt: cur.createdAt || '', subs: subs
+  };
+  next.done = allKidsDoneFor(cur.assignee, subs);
+  if (rest.length) {
+    var last = subs[rest[rest.length - 1]];
+    next.doneBy = rest[rest.length - 1];
+    next.doneAt = last.at || null;
+    next.doneLog = last.log || null;
+  } else {
+    next.doneBy = null;
+    next.doneAt = null;
+    next.doneLog = null;
+  }
+  putItem(KEY.t, next);
   closeSheet();
   render();
-  toast('완료를 되돌렸어요 · ' + fmtNum(t.points) + 'P 원복');
+  toast((mid && byId(mid) ? byId(mid).name + ' 완료를 되돌렸어요 · ' : '완료를 되돌렸어요 · ') + fmtNum(cur.points) + 'P 원복');
 }
 function removeTask(t){
+  var ks = lsKeys(KEY.ta + t.id + '_');
+  for (var i = 0; i < ks.length; i++) lsDel(ks[i]);
   delItem(KEY.t, t.id);
   closeSheet();
   render();
@@ -2323,7 +2693,7 @@ function removeTask(t){
 function addTask(o){
   var t = {
     id: uid('t'), title:o.title, assignee:o.assignee, points:o.points,
-    done:false, doneBy:null, doneAt:null, doneLog:null, createdAt:new Date().toISOString()
+    done:false, doneBy:null, doneAt:null, doneLog:null, subs:{}, createdAt:new Date().toISOString()
   };
   putItem(KEY.t, t);
   closeSheet();
@@ -2331,25 +2701,36 @@ function addTask(o){
   toast('할 일을 붙였어요 🧲');
 }
 function updateTask(t, patch){
+  var subs = (t.subs && typeof t.subs === 'object') ? t.subs : {};
   var next = {
     id: t.id,
     title: patch.title,
     assignee: patch.assignee,
     points: patch.points,
-    done: t.done,
-    doneBy: t.doneBy,
-    doneAt: t.doneAt,
-    doneLog: t.doneLog,
+    subs: subs,
     createdAt: t.createdAt || new Date().toISOString()
   };
-  if (t.done && t.doneLog) {
-    var lg = readObj(KEY.log + t.doneLog);
+  for (var mid in subs) {
+    if (!hasOwn(subs, mid)) continue;
+    var lg = subs[mid].log ? readObj(KEY.log + subs[mid].log) : null;
     if (lg) {
       lg.amount = next.points;
-      lg.member = next.doneBy;
+      lg.member = mid;
       lg.label = next.title;
       putItem(KEY.log, lg);
     }
+  }
+  var rest = Object.keys(subs);
+  next.done = allKidsDoneFor(next.assignee, subs);
+  if (rest.length) {
+    var last = subs[rest[rest.length - 1]];
+    next.doneBy = rest[rest.length - 1];
+    next.doneAt = last.at || null;
+    next.doneLog = last.log || null;
+  } else {
+    next.doneBy = null;
+    next.doneAt = null;
+    next.doneLog = null;
   }
   putItem(KEY.t, next);
   closeSheet();
@@ -2413,13 +2794,21 @@ function taskActionSheet(t){
       cls:'sub',
       text: (who ? who.emoji + ' ' + who.name : '누구나') + ' · ' + fmtNum(t.points) + 'P' + (t.done ? ' · ' + doneLine(t) : '')
     }));
-    if (t.done) {
-      box.appendChild(btn('완료 취소 (' + fmtNum(t.points) + 'P 원복)', 'ghost', 'undo-task', function(){ undoTask(t); }));
+    var subs = (t.subs && typeof t.subs === 'object') ? t.subs : {};
+    var doneKids = Object.keys(subs).filter(function(id){ return isKid(id); });
+    var i;
+    if (doneKids.length) {
+      for (i = 0; i < doneKids.length; i++) {
+        (function(mid){
+          var mm = byId(mid);
+          box.appendChild(btn((mm ? mm.name + ' ' : '') + '완료 취소 (' + fmtNum(t.points) + 'P 원복)', 'ghost', 'undo-task', function(){ undoTask(t, mid); }));
+          box.appendChild(h('div', { attr:{ style:'height:8px' } }));
+        })(doneKids[i]);
+      }
     } else {
       box.appendChild(btn('지금 완료하기', 'primary', 'complete-task', function(){ completeFlow(t); }));
+      box.appendChild(h('div', { attr:{ style:'height:8px' } }));
     }
-    var gap = h('div', { attr:{ style:'height:8px' } });
-    box.appendChild(gap);
     box.appendChild(btn('할 일 고치기', 'ghost', 'edit-task', function(){ taskSheet(t); }));
     box.appendChild(h('div', { attr:{ style:'height:8px' } }));
     box.appendChild(btn('이 할 일 지우기', 'danger', 'delete-task', function(){
